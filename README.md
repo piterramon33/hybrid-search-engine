@@ -1,0 +1,252 @@
+# Hybrid Search + Reranking Engine
+
+A retrieval engine that runs keyword search (BM25) and vector search over the same
+passages, merges the two rankings with reciprocal rank fusion, and reranks the top
+candidates with a cross-encoder. It ships with a 50-question evaluation that compares
+every stage against vector search alone, on accuracy and on latency.
+
+## The result
+
+I expected hybrid search to find the right passage more often than vector search alone.
+**On this corpus it did not.** Vector search and hybrid search both put the right passage
+in the top 5 for 44 of 50 questions. What changed is *which* questions each one answers
+and how high the right passage ranks.
+
+| Setup | Recall@5 | MRR@5 | Right passage at rank 1 | Median latency | p95 latency |
+|---|---|---|---|---|---|
+| Vector only (baseline) | 44/50 | 0.751 | 32/50 | 32 ms | 39 ms |
+| BM25 only | 38/50 | 0.694 | 32/50 | 0.4 ms | 0.7 ms |
+| Hybrid, plain RRF | 44/50 | 0.744 | 32/50 | 33 ms | 40 ms |
+| Hybrid, tuned RRF | 44/50 | 0.781 | 35/50 | 33 ms | 40 ms |
+| Vector + rerank top 50 | 43/50 | 0.804 | 38/50 | 1.5 to 2.2 s | 1.9 to 3.9 s |
+| Hybrid + rerank top 20 | 43/50 | 0.804 | 38/50 | 0.6 to 1.0 s | 0.9 to 3.5 s |
+| Hybrid + rerank top 50 | 43/50 | 0.804 | 38/50 | 1.2 to 1.3 s | 1.8 to 2.8 s |
+
+Accuracy was identical across two full runs. Latency was not, because the laptop was
+running other work at the time. The first four rows show the second run (in the first,
+the same medians were 35 to 46 ms). The reranked rows show the range of the two runs;
+treat them as an order of magnitude. Full numbers: [results/summary.md](results/summary.md).
+
+What the numbers support:
+
+- **Hybrid does not beat vector on recall@5 here.** It is a tie at 44/50. With 50
+  questions, a difference of one or two questions is not a difference.
+- **Hybrid fixes the questions vector search gets wrong on exact codes and rare terms**,
+  and plain RRF pays for it on paraphrased questions. The gains and losses cancel out.
+- **Reranking improves ordering, not coverage.** The right passage is first for 38
+  questions instead of 32 and MRR rises from 0.751 to 0.804, but recall@5 drops by one
+  and the reranker costs roughly 20 to 70 times the latency on a CPU.
+- **Adding BM25 and fusion costs about 1 ms** (0.7 ms for the keyword search, 0.1 ms for
+  the fusion). Almost all the latency of the non-reranked setups is embedding the query.
+
+![Accuracy against latency](results/accuracy_vs_latency.png)
+
+## Where each one wins
+
+Recall@5 by question type (hits / questions):
+
+| Setup | Exact codes | Rare terms and names | Paraphrased questions | Code plus description |
+|---|---|---|---|---|
+| Vector only (baseline) | 13/14 | 9/10 | 14/16 | 8/10 |
+| BM25 only | **14/14** | **10/10** | 7/16 | 7/10 |
+| Hybrid, plain RRF | **14/14** | **10/10** | 12/16 | 8/10 |
+| Hybrid, tuned RRF | 13/14 | 9/10 | 14/16 | 8/10 |
+| Hybrid + rerank (20 or 50) | **14/14** | **10/10** | 13/16 | 6/10 |
+
+![Recall by question type](results/recall_by_category.png)
+
+**BM25 wins on identifiers.** It answered all 24 code and rare-term questions with the
+right passage at rank 1. Vector search missed two of them:
+
+- *"What does fault F-021 mean on the drive?"* Vector search returned five other fault
+  codes (`F-051`, `F-022`, `F-011`, `F-042`, `F-041`). The right one was at rank 12. To
+  an embedding model, sixteen passages that all say "Code F-0xx on VF series drives"
+  look alike. BM25 matched the token `f-021` and ranked it first.
+- *"When is a dV/dt filter required?"* Vector search returned a digital input module,
+  the article on changing filter elements and a drive release note. BM25 found the one
+  passage that contains `dV/dt`.
+
+**Vector search wins on paraphrase.** BM25 found 7 of 16. A question like *"How long do
+I have to send back something I bought but never used?"* shares no useful word with a
+passage titled "Returns policy" that says "sent back within 30 days", so BM25's top
+result was the repair service article. Vector search ranked the returns policy first.
+
+**Plain RRF inherits both behaviours, including BM25's noise.** It took all 24 identifier
+questions but dropped to 12/16 on paraphrase: when BM25 has nothing relevant to say, its
+top results still get half the vote and push the right passage down. Question by
+question against vector only, plain RRF ranked the right passage higher on 10 questions
+and lower on 7.
+
+**The reranker is the best at ordering and the worst on mixed questions.** For *"The
+HX-40C shakes badly on its baseplate since we reconnected the pipes"*, vector search had
+the vibration article first. The reranker replaced the whole top 5 with `HX-40` pump and
+seal-kit passages, because they contain the code from the question. The same thing
+happened to *"Does the PT-016-L need a shielded cable for IO-Link?"*. A cross-encoder
+trained on web search rewards the passage that repeats the query's most distinctive
+token, and a catalogue has a dozen of those per code.
+
+**Four questions were missed by every setup** (`t36`, `t38`, `t43`, `t48`). Three of
+them have a product code or product word in the question and the answer in a general
+article, so product passages crowd out the top 5. The per-question rankings are in
+[results/eval_test.json](results/eval_test.json).
+
+### What I take from it
+
+- If users type codes, part numbers or names, vector search alone will silently return
+  the wrong sibling. Adding BM25 fixes that for about a millisecond.
+- If they mostly describe a problem in their own words, equal-weight fusion costs
+  accuracy. Weight it, or decide per query whether the keyword leg gets a vote.
+- A reranker is worth its latency when the first result matters most (an answer box, or
+  one passage handed to an LLM). It is not a way to recover passages the retrievers
+  missed: in 49 of 50 questions the right passage was already in the reranker's pool.
+- Reranking 20 candidates gave the same rank for the right passage as reranking 50 on
+  all 50 questions, with a median of 0.6 to 1.0 s instead of 1.2 to 1.3 s.
+
+## Fusion tuning
+
+The fusion weight and the RRF constant `k` were tuned on a separate set of 30 dev
+questions, never on the 50 test questions.
+
+![Fusion tuning](results/fusion_tuning.png)
+
+The grid picked a vector weight of 0.9 with `k = 10`. That setting is close to vector
+search with BM25 as a tie-breaker, and it was chosen by a margin of one dev question, so
+"tuned RRF" should be read as "nearly vector only". On the test set it kept vector's
+recall and improved the rank of the right passage on 3 questions without lowering it on
+any. The dev set also decided one other thing: the BGE embedding model documents an
+instruction to prepend to queries, and using it raised vector-only MRR@5 on dev from
+0.842 to 0.923, so it is on for every vector number reported here. The baseline is the
+strongest version of vector search I could configure, not a strawman.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Q[Query] --> B[BM25<br/>rank_bm25, code-preserving tokens]
+    Q --> E[Embed query<br/>bge-small-en-v1.5]
+    E --> V[Vector search<br/>Qdrant, cosine]
+    B --> F[Weighted reciprocal<br/>rank fusion]
+    V --> F
+    F --> R[Cross-encoder rerank<br/>top 20 to 50]
+    R --> T[Top 5]
+```
+
+- **One set of passages, two indexes.** Every passage is one record with one ID. BM25
+  and Qdrant index the same string (title plus body) and return the same IDs.
+- **The tokenizer keeps codes whole** ([text.py](src/hybridsearch/text.py)). `HX-65S`,
+  `E-2042`, `2.4.1` and `EtherNet/IP` are single tokens, and their parts are indexed
+  too. A tokenizer that splits on punctuation turns `HX-65S` into `hx` and `65s`, which
+  match every pump in the family, and the keyword leg loses the one thing it is for.
+  Accents are folded, so `Iliescu` finds `Ilieșcu`.
+- **Fusion** ([fusion.py](src/hybridsearch/fusion.py)). A passage at rank `r` in a list
+  scores `weight / (k + r)`, summed over both lists. Only ranks are used, so BM25 scores
+  and cosine similarities never have to be put on the same scale.
+- **Reranking** ([rerank.py](src/hybridsearch/rerank.py)). A cross-encoder reads the
+  query and each candidate together and rescores them. It runs once per candidate, which
+  is why it only sees a short list.
+- **Vector store.** Qdrant runs in local in-memory mode, so there is nothing to install
+  or start. Passage embeddings are cached on disk.
+
+## Run it
+
+Requires Python 3.11 to 3.13. The first run downloads two models (about 225 MB).
+
+```bash
+git clone https://github.com/piterramon33/hybrid-search-engine.git
+cd hybrid-search-engine
+python -m venv .venv
+# Windows: .venv\Scripts\activate        macOS/Linux: source .venv/bin/activate
+pip install -e ".[dev]"
+
+pytest                               # 48 tests, no models needed
+python -m hybridsearch.tune          # fusion grid on the dev questions
+python -m hybridsearch.evaluate      # all setups on the 50 test questions
+python -m hybridsearch.charts        # charts and results/summary.md
+uvicorn hybridsearch.api:app         # API docs at http://127.0.0.1:8000/docs
+```
+
+```bash
+curl -s http://127.0.0.1:8000/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": "What does fault F-021 mean on the drive?", "mode": "hybrid", "top_k": 3}'
+```
+
+Each hit says where it stood in each leg, so you can see why it ranked where it did.
+This is the response to the query above, trimmed:
+
+```text
+1  err:F-051   bm25_rank 3   vector_rank 1
+2  err:F-021   bm25_rank 1   vector_rank 12
+3  err:F-121   bm25_rank 6   vector_rank 9
+timings_ms: embed 26.6, vector_search 1.6, bm25_search 0.8, fusion 0.1, total 29.2
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /search` | `query`, plus optional `mode` (`vector`, `bm25`, `hybrid`, `vector_rerank`, `hybrid_rerank`), `top_k`, `vector_weight`, `rrf_k`, `rerank_depth` |
+| `GET /health` | Corpus size, model names, available modes |
+
+The API defaults to plain RRF (`vector_weight` 0.5, `rrf_k` 60). Both can be set per
+request or through `HYBRID_VECTOR_WEIGHT` and `HYBRID_RRF_K`. Other settings are in
+[config.py](src/hybridsearch/config.py). The server has no authentication; keep it on
+localhost or put it behind your own access control.
+
+## How it was measured
+
+- **Corpus.** 325 passages for a fictional industrial supplier: 168 catalogue entries,
+  46 fault codes, 24 release notes, 69 help articles and 18 staff contacts. It is
+  **synthetic**, generated by [scripts/build_corpus.py](scripts/build_corpus.py), and
+  built to have what makes product search hard: families of near-identical passages
+  that differ by one code and one number, next to prose articles.
+- **Questions.** 50 test questions and 30 dev questions, each with the passage that
+  should be found (three accept more than one). They were written and frozen before any
+  retriever was run, and have not been edited since. The test set is 14 exact-code
+  questions, 10 rare terms and names, 16 paraphrases and 10 that mix a code with a
+  description.
+- **Metrics.** Recall@5 is the share of questions with a right passage in the top 5.
+  MRR@5 uses the same cutoff for every setup, so a reranked top 5 and an unreranked top
+  5 are comparable. Both are unit-tested against hand-computed cases.
+- **Latency.** Each setup is warmed up, then every question is timed 5 times (250
+  samples). Model loading is excluded. CPU only: Intel laptop, PyTorch 2.15, no GPU.
+- **Rerank cost.** The reranker is a local model, so its cost is compute: a mean of 0.6
+  to 1.1 s per query for 20 candidates and 1.2 to 2.3 s for 50 on this machine. A hosted
+  reranker would trade that for a per-search fee, which was not measured.
+- **Zero-result queries.** None, in any setup. BM25 returns nothing only when no query
+  word occurs anywhere in the corpus, and every test question shares at least one word
+  with some passage. That is a property of these questions, not evidence about the
+  retrievers. The behaviour itself is covered by the tests: BM25 returns an empty list
+  for an unknown term, and hybrid still answers from the vector leg.
+
+## Limits
+
+- **50 questions on one synthetic corpus.** The per-type rows have 10 to 16 questions
+  each. They show a pattern, not a measured effect size.
+- **I wrote the corpus and the questions.** The mix of question types sets the headline
+  numbers: more code questions would favour BM25, more paraphrases would favour vectors.
+- **325 passages is small.** Vector search has at most 24 look-alike siblings to confuse
+  here. A real catalogue has thousands, which is where I would expect exact-code recall
+  to fall for vector search and hold for BM25. That is a hypothesis; it was not tested.
+- **One embedding model and one reranker**, both small and general-purpose. A reranker
+  tuned for the domain may not show the product-passage flooding seen here.
+- **Latency was measured on a shared laptop.** Retrieval timings were stable across two
+  runs; reranker timings varied by up to 2x.
+- **Qdrant local mode** scans all vectors. It says nothing about the latency of a Qdrant
+  server with an HNSW index at scale.
+- **English only**, and the tokenizer treats `HX65S` and `HX-65S` as different tokens.
+
+## Project layout
+
+```text
+data/corpus.jsonl            325 passages (generated by scripts/build_corpus.py)
+data/eval/test.jsonl         50 test questions with gold passage IDs
+data/eval/dev.jsonl          30 dev questions used for tuning
+src/hybridsearch/            text, bm25, vector, fusion, rerank, engine, api,
+                             metrics, tune, evaluate, charts
+tests/                       48 tests with stand-in models (offline, a few seconds)
+results/                     eval_test.json, eval_test_run1.json, tuning_dev.json,
+                             summary.md and the three charts
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,30 @@
+{"id": "d01", "category": "code", "question": "HX-100P maximum flow", "gold": ["prod:HX-100P"]}
+{"id": "d02", "category": "code", "question": "What is F-042?", "gold": ["err:F-042"]}
+{"id": "d03", "category": "code", "question": "BV-15M pressure rating", "gold": ["prod:BV-15M"]}
+{"id": "d04", "category": "code", "question": "PT-250-V measuring range", "gold": ["prod:PT-250-V"]}
+{"id": "d05", "category": "code", "question": "E-1010 error on the controller", "gold": ["err:E-1010"]}
+{"id": "d06", "category": "code", "question": "What does VF firmware 2.0.3 fix?", "gold": ["rel:VF-2.0.3"]}
+{"id": "d07", "category": "code", "question": "FE-001-P10 temperature limit", "gold": ["prod:FE-001-P10"]}
+{"id": "d08", "category": "code", "question": "What is the HC-X4RTD module for?", "gold": ["prod:HC-X4RTD"]}
+{"id": "d09", "category": "rare", "question": "Who is Ingrid Solheim?", "gold": ["contact:ingrid-solheim"]}
+{"id": "d10", "category": "rare", "question": "Are there ATEX versions for Zone 1?", "gold": ["kb:atex"]}
+{"id": "d11", "category": "rare", "question": "How much is the restocking fee?", "gold": ["kb:returns"]}
+{"id": "d12", "category": "rare", "question": "REACH substance of very high concern in brass", "gold": ["kb:rohs-reach"]}
+{"id": "d13", "category": "rare", "question": "Lucia Villanueva territory", "gold": ["contact:lucia-villanueva"]}
+{"id": "d14", "category": "rare", "question": "What NPSH margin is required?", "gold": ["kb:pump-sizing"]}
+{"id": "d15", "category": "paraphrase", "question": "Can I pay later or do I have to pay upfront?", "gold": ["kb:payment-terms"]}
+{"id": "d16", "category": "paraphrase", "question": "What is the safe way to take the lid off the strainer pot?", "gold": ["kb:filter-opening"]}
+{"id": "d17", "category": "paraphrase", "question": "The thermometer probe reads too high when the wires are long", "gold": ["kb:rtd-wiring"]}
+{"id": "d18", "category": "paraphrase", "question": "How do I clone the settings from one inverter to an identical one?", "gold": ["kb:vfd-param-backup"]}
+{"id": "d19", "category": "paraphrase", "question": "Our blower howls at one particular rpm", "gold": ["kb:skip-frequencies"]}
+{"id": "d20", "category": "paraphrase", "question": "Where should I get rid of a broken sensor?", "gold": ["kb:disposal"]}
+{"id": "d21", "category": "paraphrase", "question": "How often should the rubber membrane in the chemical feeder be swapped?", "gold": ["kb:diaphragm-replacement"]}
+{"id": "d22", "category": "paraphrase", "question": "Do you teach classes on programming your PLCs?", "gold": ["kb:training"]}
+{"id": "d23", "category": "paraphrase", "question": "What if I change my mind after placing a purchase?", "gold": ["kb:cancellation"]}
+{"id": "d24", "category": "paraphrase", "question": "The PLC forgets the date and time whenever we power it down", "gold": ["kb:plc-battery", "err:E-4002", "err:E-1010"]}
+{"id": "d25", "category": "mixed", "question": "Which update fixed drives not waking from sleep when the setpoint comes over the fieldbus?", "gold": ["rel:VF-1.9.1"]}
+{"id": "d26", "category": "mixed", "question": "Who do I ask about customs paperwork for a shipment outside the EU?", "gold": ["contact:nilufar-rashidova"]}
+{"id": "d27", "category": "mixed", "question": "Which transmitter has a 0 to 6 bar range with a voltage output?", "gold": ["prod:PT-006-V"]}
+{"id": "d28", "category": "mixed", "question": "DM-008-16P overdoses because the tank sits above the injection point", "gold": ["kb:siphoning"]}
+{"id": "d29", "category": "mixed", "question": "E-2041 keeps appearing, how should the RS-485 line be terminated?", "gold": ["kb:rs485-wiring", "err:E-2041"]}
+{"id": "d30", "category": "mixed", "question": "Is there a patch for FlowStudio crashing on big projects?", "gold": ["rel:FlowStudio-5.2.1"]}

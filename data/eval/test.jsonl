@@ -1,0 +1,50 @@
+{"id": "t01", "category": "code", "question": "What is the maximum head of the HX-65S pump?", "gold": ["prod:HX-65S"]}
+{"id": "t02", "category": "code", "question": "DM-020-10T maximum dosing rate and back pressure", "gold": ["prod:DM-020-10T"]}
+{"id": "t03", "category": "code", "question": "Which actuator does the BV-40E ball valve use?", "gold": ["prod:BV-40E"]}
+{"id": "t04", "category": "code", "question": "PT-040-A output signal and accuracy", "gold": ["prod:PT-040-A"]}
+{"id": "t05", "category": "code", "question": "What does fault F-021 mean on the drive?", "gold": ["err:F-021"]}
+{"id": "t06", "category": "code", "question": "E-2042 on the controller, what is wrong?", "gold": ["err:E-2042"]}
+{"id": "t07", "category": "code", "question": "Rated output current of the VF-15K-4", "gold": ["prod:VF-15K-4"]}
+{"id": "t08", "category": "code", "question": "What temperature range does the TS-K-160 cover?", "gold": ["prod:TS-K-160"]}
+{"id": "t09", "category": "code", "question": "FE-025-M20 recommended flow", "gold": ["prod:FE-025-M20"]}
+{"id": "t10", "category": "code", "question": "What changed in HC firmware 2.4.1?", "gold": ["rel:HC-2.4.1"]}
+{"id": "t11", "category": "code", "question": "Which elastomer is in seal kit SK-HX80-E?", "gold": ["prod:SK-HX80-E"]}
+{"id": "t12", "category": "code", "question": "Meaning of alarm A-04 on the metering pump", "gold": ["err:A-04"]}
+{"id": "t13", "category": "code", "question": "What pipe sizes does the FM-U-M clamp-on meter fit?", "gold": ["prod:FM-U-M"]}
+{"id": "t14", "category": "code", "question": "How many expansion modules can the HC-300 take?", "gold": ["prod:HC-300"]}
+{"id": "t15", "category": "rare", "question": "What region does Tomasz Wieczorek cover?", "gold": ["contact:tomasz-wieczorek"]}
+{"id": "t16", "category": "rare", "question": "Lead time for Hastelloy C-276 parts", "gold": ["kb:lead-times-custom"]}
+{"id": "t17", "category": "rare", "question": "What is an IODD file used for?", "gold": ["kb:io-link-setup"]}
+{"id": "t18", "category": "rare", "question": "Can I get an EN 10204 3.1 certificate?", "gold": ["kb:material-certificates"]}
+{"id": "t19", "category": "rare", "question": "When do I need a wake-frequency calculation?", "gold": ["kb:thermowell"]}
+{"id": "t20", "category": "rare", "question": "Who is Harriet Oyelaran?", "gold": ["contact:harriet-oyelaran"]}
+{"id": "t21", "category": "rare", "question": "What does Bogdan Iliescu do?", "gold": ["contact:bogdan-iliescu"]}
+{"id": "t22", "category": "rare", "question": "Do your materials meet FDA 21 CFR 177?", "gold": ["kb:food-contact"]}
+{"id": "t23", "category": "rare", "question": "Where is a CR2032 cell used?", "gold": ["kb:plc-battery"]}
+{"id": "t24", "category": "rare", "question": "When is a dV/dt filter required?", "gold": ["kb:vfd-cable-length"]}
+{"id": "t25", "category": "paraphrase", "question": "My pump sounds like it has stones rattling around inside it", "gold": ["kb:pump-cavitation"]}
+{"id": "t26", "category": "paraphrase", "question": "The motor spins but nothing comes out after I switch it on", "gold": ["kb:pump-priming"]}
+{"id": "t27", "category": "paraphrase", "question": "How long do I have to send back something I bought but never used?", "gold": ["kb:returns"]}
+{"id": "t28", "category": "paraphrase", "question": "What happens if a pump is left on with nothing to pump?", "gold": ["kb:dry-running"]}
+{"id": "t29", "category": "paraphrase", "question": "The flow sensor display jumps around since we fitted it in a plastic line", "gold": ["kb:mag-grounding"]}
+{"id": "t30", "category": "paraphrase", "question": "For how many years are your products guaranteed?", "gold": ["kb:warranty"]}
+{"id": "t31", "category": "paraphrase", "question": "Can someone come out to our plant and set the equipment up for us?", "gold": ["kb:commissioning"]}
+{"id": "t32", "category": "paraphrase", "question": "The chemical feeder keeps ticking but no chlorine is reaching the water", "gold": ["kb:gas-locking"]}
+{"id": "t33", "category": "paraphrase", "question": "What should I do before the cold season so nothing cracks?", "gold": ["kb:frost"]}
+{"id": "t34", "category": "paraphrase", "question": "I forgot the login code for the touchscreen", "gold": ["kb:password-reset"]}
+{"id": "t35", "category": "paraphrase", "question": "The shut-off doesn't seal fully and fluid still gets through", "gold": ["kb:valve-seat-leak"]}
+{"id": "t36", "category": "paraphrase", "question": "How do I know the cartridge is clogged and needs swapping?", "gold": ["kb:filter-change-interval"]}
+{"id": "t37", "category": "paraphrase", "question": "Is there someone I can phone at night if the plant goes down?", "gold": ["kb:support-hours"]}
+{"id": "t38", "category": "paraphrase", "question": "The gauge sensor shows a small value even when it is open to the air", "gold": ["kb:pressure-zero-drift"]}
+{"id": "t39", "category": "paraphrase", "question": "The tubing bangs every time the chemical injector strokes", "gold": ["kb:pulsation-dampener"]}
+{"id": "t40", "category": "paraphrase", "question": "Can I borrow a replacement while mine is being fixed?", "gold": ["kb:loan-units"]}
+{"id": "t41", "category": "mixed", "question": "The HX-40C shakes badly on its baseplate since we reconnected the pipes", "gold": ["kb:pump-vibration"]}
+{"id": "t42", "category": "mixed", "question": "Which firmware release fixed the Modbus timeouts on the HC controller?", "gold": ["rel:HC-2.4.1"]}
+{"id": "t43", "category": "mixed", "question": "VF-7K5-4 trips whenever the big fan is slowed down quickly", "gold": ["err:F-021", "kb:braking-resistor"]}
+{"id": "t44", "category": "mixed", "question": "Does the PT-016-L need a shielded cable for IO-Link?", "gold": ["kb:io-link-setup"]}
+{"id": "t45", "category": "mixed", "question": "Seal kit for the HX-100 that survives amines and strong solvents", "gold": ["prod:SK-HX100-K"]}
+{"id": "t46", "category": "mixed", "question": "Is there a fix for the HP-101 forgetting its touch calibration?", "gold": ["rel:HP-1.4.2"]}
+{"id": "t47", "category": "mixed", "question": "Who can commission drives for us in Brazil?", "gold": ["contact:rafael-quintanilha"]}
+{"id": "t48", "category": "mixed", "question": "FM-E050-R gives wrong readings, it sits right after an elbow", "gold": ["kb:straight-runs"]}
+{"id": "t49", "category": "mixed", "question": "Controller using MQTT stops by itself after about six weeks, is there a patch?", "gold": ["rel:HC-2.5.2"]}
+{"id": "t50", "category": "mixed", "question": "Which stainless ball valve with an air actuator fits a DN50 line?", "gold": ["prod:BV-50P"]}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hybridsearch"
+version = "0.1.0"
+description = "Hybrid search engine: BM25 and vector retrieval fused by reciprocal rank and reranked by a cross-encoder, with a measured comparison against vector search alone."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.14"
+keywords = ["hybrid-search", "bm25", "vector-search", "reranking", "reciprocal-rank-fusion", "retrieval"]
+dependencies = [
+    "rank-bm25>=0.2.2",
+    "qdrant-client>=1.12",
+    "sentence-transformers>=5.0",
+    "numpy>=1.26",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+charts = ["matplotlib>=3.9"]
+dev = ["pytest>=8.0", "httpx>=0.27", "matplotlib>=3.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hybridsearch"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["models: needs the real embedding and reranking models (downloads them on first run)"]
