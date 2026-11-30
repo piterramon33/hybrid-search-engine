@@ -95,8 +95,9 @@ article, so product passages crowd out the top 5. The per-question rankings are 
 
 ### What I take from it
 
-- If users type codes, part numbers or names, vector search alone will silently return
-  the wrong sibling. Adding BM25 fixes that for about a millisecond.
+- If users type codes, part numbers or names, vector search alone can silently return
+  the wrong sibling, as it did for fault `F-021`. It got most codes right, so the risk
+  is occasional, and adding BM25 removes it for about a millisecond.
 - If they mostly describe a problem in their own words, equal-weight fusion costs
   accuracy. Weight it, or decide per query whether the keyword leg gets a vote.
 - A reranker is worth its latency when the first result matters most (an answer box, or
@@ -119,7 +120,7 @@ happen.**
 entries that follow the wording of the original ones: more sizes, more materials and
 sister series of the same product families. The 50 test questions, their right answers,
 the models and the fusion settings are unchanged. Only catalogue entries are added, and
-none of them can be a second right answer to a question (the two questions that ask for
+none of them can be a second right answer to a test question (the two that ask for
 a product by its properties have their combinations excluded, and a test enforces it).
 
 Recall@5 on the 50 test questions, with MRR@5 in brackets:
@@ -134,20 +135,31 @@ Recall@5 on the 50 test questions, with MRR@5 in brackets:
 
 ![Recall as the catalogue grows](results/scale_recall.png)
 
-- **Recall@5 did not move for any setup** across a 7.7-fold increase in corpus size.
-  Vector search still found 22 of the 24 code and rare-term questions; BM25 and plain
-  RRF still found all 24.
-- **Vector search kept telling siblings apart.** The largest corpus has 30 pumps of size
-  65 instead of 3. For *"What is the maximum head of the HX-65S pump?"* it still ranked
-  `HX-65S` first, followed by `HX-65P`, `HX-65B`, `HX-65T` and `HX-65C`.
+- **Recall@5 totals did not move for any setup** across a 7.7-fold increase in corpus
+  size. The reranked setup swapped one hit for another (it lost `t24` and gained `t39`);
+  the others kept the same hits.
+- **Only 8 of the 50 questions really test the hypothesis**, and vector search passed all
+  of them. Those are the exact-code questions whose answer is in a product family that
+  grew (`t01` to `t04`, `t07` to `t09`, `t11`). Vector search ranked the right passage
+  first on all 8 at all three sizes. The largest corpus has 30 pumps of size 65 instead
+  of 3; for *"What is the maximum head of the HX-65S pump?"* it still ranked `HX-65S`
+  first, followed by `HX-65P`, `HX-65B`, `HX-65T` and `HX-65C`.
+- **One question moved the way I expected.** *"Which stainless ball valve with an air
+  actuator fits a DN50 line?"* asks for a product by its properties. Vector search had
+  the right valve at rank 2 with 325 and 1,000 passages and at rank 5 with 2,507, while
+  plain RRF moved it from rank 2 to rank 1. One question is an anecdote.
 - **MRR drifted by at most 0.025.** Between the smallest and largest corpus, the right
   passage changed rank on 2 questions for vector search, 6 for plain RRF and 3 for the
   reranked setup. Plain RRF ends marginally ahead of vector on MRR (0.759 against
   0.740), which is a difference of a couple of questions and not a result.
 - The 325-passage column reproduces the main evaluation rank for rank.
 
-So the tie is not explained by corpus size, at least up to 2,507 passages. What this
-does not cover: catalogues of tens of thousands of entries, codes that appear once in a
+So the tie is not explained by the size of the product catalogue, at least up to 2,507
+passages. The test has a blind spot: it grew the product families, where vector search
+was already right, and not the fault codes, where it was wrong. Vector search's one miss
+on an exact code is `F-021`, among 16 fault codes that were left as they were. I am not
+adding fault codes now, because that would be redesigning the test after seeing its
+result. Also not covered: catalogues of tens of thousands of entries, codes that appear once in a
 long document instead of in the title and first sentence of a short passage, and other
 embedding models.
 Latency was recorded but is not reported here, because a single timed pass on a shared

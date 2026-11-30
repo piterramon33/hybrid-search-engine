@@ -342,22 +342,22 @@ def scale_chart(report: dict, out: Path) -> None:
             ax.plot(positions, values, color=color, linewidth=2, marker="o", markersize=8,
                     markeredgecolor=SURFACE, markeredgewidth=2, zorder=3)
             ends.append([values[-1], f"{label}  {shares[-1][0]}/{shares[-1][1]}"])
-        # Direct labels at the right end, pushed apart so ties stay readable.
+        # Direct labels at the right end. Tied lines stack their labels upward from the
+        # lowest marker, so no label ever sits beside another series' marker.
         ends.sort(key=lambda end: end[0])
-        gap = 0.058
+        gap = 0.066
         heights = [end[0] for end in ends]
         for i in range(1, len(heights)):
             heights[i] = max(heights[i], heights[i - 1] + gap)
-        overflow = max(0.0, heights[-1] - 1.02)
         for (value, text), height in zip(ends, heights):
-            ax.annotate(text, (positions[-1], value), xytext=(positions[-1] + 0.12, height - overflow),
+            ax.annotate(text, (positions[-1], value), xytext=(positions[-1] + 0.14, height),
                         fontsize=9, color=INK, va="center",
                         arrowprops={"arrowstyle": "-", "color": AXIS, "linewidth": 0.8, "shrinkB": 5})
         ax.set_xlim(-0.2, positions[-1] + 1.15)
         ax.set_xticks(positions)
         ax.set_xticklabels([f"{level['passages']:,}" for level in levels])
         ax.set_xlabel("Passages in the corpus")
-        ax.set_ylim(0.0, 1.08)
+        ax.set_ylim(0.0, 1.25)
         ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
         ax.set_yticklabels(["0", "25%", "50%", "75%", "100%"])
         ax.set_title(title, loc="left", fontsize=10.5, pad=8)
