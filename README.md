@@ -148,7 +148,8 @@ Recall@5 on the 50 test questions, with MRR@5 in brackets:
 
 So the tie is not explained by corpus size, at least up to 2,507 passages. What this
 does not cover: catalogues of tens of thousands of entries, codes that appear once in a
-long document instead of three times in a short passage, and other embedding models.
+long document instead of in the title and first sentence of a short passage, and other
+embedding models.
 Latency was recorded but is not reported here, because a single timed pass on a shared
 machine was too noisy to compare across sizes. Numbers: [results/scale_summary.md](results/scale_summary.md)
 and [results/scale_test.json](results/scale_test.json).
