@@ -25,7 +25,10 @@ and how high the right passage ranks.
 Accuracy was identical across two full runs. Latency was not, because the laptop was
 running other work at the time. The first four rows show the second run (in the first,
 the same medians were 35 to 46 ms). The reranked rows show the range of the two runs;
-treat them as an order of magnitude. Full numbers: [results/summary.md](results/summary.md).
+treat them as an order of magnitude. Full numbers: [results/summary.md](results/summary.md),
+which is the second run only, so do not read its reranker latencies as a ranking of the
+reranked setups. The first run is in `results/eval_test_run1.json`; it used the same
+query instruction, though its metadata block does not record it.
 
 What the numbers support:
 
@@ -97,8 +100,11 @@ article, so product passages crowd out the top 5. The per-question rankings are 
 - If they mostly describe a problem in their own words, equal-weight fusion costs
   accuracy. Weight it, or decide per query whether the keyword leg gets a vote.
 - A reranker is worth its latency when the first result matters most (an answer box, or
-  one passage handed to an LLM). It is not a way to recover passages the retrievers
-  missed: in 49 of 50 questions the right passage was already in the reranker's pool.
+  one passage handed to an LLM). Its misses here were its own: the right passage was in
+  the 50-candidate pool for 49 questions and it kept 43 of them in the top 5, so 6 of
+  its 7 misses were passages it was given and ranked out. Against vector's top 5 it
+  pulled two misses in (`t05`, `t24`) and pushed three hits out (`t39`, `t41`, `t44`).
+  Giving it more candidates would not have helped; candidate recall was not the limit.
 - Reranking 20 candidates gave the same rank for the right passage as reranking 50 on
   all 50 questions, with a median of 0.6 to 1.0 s instead of 1.2 to 1.3 s.
 
