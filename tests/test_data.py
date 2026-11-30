@@ -31,6 +31,24 @@ def test_every_gold_passage_exists():
             assert set(question.gold) <= ids, f"{name} {question.id}: {question.gold}"
 
 
+def test_scale_test_entries_cannot_answer_a_question():
+    base = {p.id for p in load_passages(DATA / "corpus.jsonl")}
+    extra = load_passages(DATA / "distractors.jsonl")
+    assert len(extra) >= 2000
+    assert len({p.id for p in extra}) == len(extra)
+    assert not base & {p.id for p in extra}
+    assert {p.kind for p in extra} == {"product"}
+    gold = {g for name in ("test.jsonl", "dev.jsonl") for q in load_questions(DATA / "eval" / name) for g in q.gold}
+    assert not gold & {p.id for p in extra}
+    for passage in extra:
+        text = passage.text.lower()
+        # t45: only SK-HX100-K may claim resistance to amines and solvents.
+        assert "amines" not in text
+        assert not ("seal kit" in passage.title and "solvents" in text)
+        # t50: only BV-50P may be a stainless, air-actuated DN50 ball valve.
+        assert not ("316 stainless" in text and "pneumatic" in text and "size dn50," in text)
+
+
 def test_dev_and_test_questions_do_not_overlap():
     test = {q.question.lower() for q in load_questions(DATA / "eval" / "test.jsonl")}
     dev = {q.question.lower() for q in load_questions(DATA / "eval" / "dev.jsonl")}

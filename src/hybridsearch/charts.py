@@ -311,8 +311,99 @@ def summary_markdown(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+SCALE_SERIES = [  # key, label, color: fixed categorical order, never reassigned
+    ("vector", "Vector only", "#2a78d6"),
+    ("bm25", "BM25 only", "#eb6834"),
+    ("hybrid", "Hybrid, plain RRF", "#1baf7a"),
+    ("hybrid_rerank20", "Hybrid + rerank 20", "#eda100"),
+]
+SCALE_PANELS = [
+    ("All 50 questions", ["code", "rare", "paraphrase", "mixed"]),
+    ("Codes, rare terms and names", ["code", "rare"]),
+    ("Paraphrased and mixed", ["paraphrase", "mixed"]),
+]
+
+
+def _share(setup: dict, categories: list[str]) -> tuple[int, int]:
+    cells = [setup["by_category"][c] for c in categories]
+    return sum(c["hits"] for c in cells), sum(c["n"] for c in cells)
+
+
+def scale_chart(report: dict, out: Path) -> None:
+    """Recall@5 as the catalogue grows: one panel per group of question types."""
+    levels = report["levels"]
+    positions = list(range(len(levels)))
+    fig, axes = plt.subplots(1, len(SCALE_PANELS), figsize=(13.5, 5.0), sharey=True)
+    for ax, (title, categories) in zip(axes, SCALE_PANELS):
+        ends = []
+        for key, label, color in SCALE_SERIES:
+            shares = [_share(level["setups"][key], categories) for level in levels]
+            values = [hits / n for hits, n in shares]
+            ax.plot(positions, values, color=color, linewidth=2, marker="o", markersize=8,
+                    markeredgecolor=SURFACE, markeredgewidth=2, zorder=3)
+            ends.append([values[-1], f"{label}  {shares[-1][0]}/{shares[-1][1]}"])
+        # Direct labels at the right end, pushed apart so ties stay readable.
+        ends.sort(key=lambda end: end[0])
+        gap = 0.058
+        heights = [end[0] for end in ends]
+        for i in range(1, len(heights)):
+            heights[i] = max(heights[i], heights[i - 1] + gap)
+        overflow = max(0.0, heights[-1] - 1.02)
+        for (value, text), height in zip(ends, heights):
+            ax.annotate(text, (positions[-1], value), xytext=(positions[-1] + 0.12, height - overflow),
+                        fontsize=9, color=INK, va="center",
+                        arrowprops={"arrowstyle": "-", "color": AXIS, "linewidth": 0.8, "shrinkB": 5})
+        ax.set_xlim(-0.2, positions[-1] + 1.15)
+        ax.set_xticks(positions)
+        ax.set_xticklabels([f"{level['passages']:,}" for level in levels])
+        ax.set_xlabel("Passages in the corpus")
+        ax.set_ylim(0.0, 1.08)
+        ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.set_yticklabels(["0", "25%", "50%", "75%", "100%"])
+        ax.set_title(title, loc="left", fontsize=10.5, pad=8)
+        _clean(ax)
+    axes[0].set_ylabel("Recall@5")
+    handles = [
+        plt.Line2D([], [], color=color, linewidth=2, marker="o", markersize=7, label=label)
+        for _, label, color in SCALE_SERIES
+    ]
+    fig.legend(handles=handles, loc="upper right", ncol=len(handles), frameon=False, fontsize=9,
+               bbox_to_anchor=(0.995, 0.985))
+    fig.suptitle("Same 50 questions, larger catalogue", x=0.008, ha="left", fontsize=13, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+
+
+def scale_markdown(report: dict) -> str:
+    n = report["meta"]["questions"]
+    labels = {key: setup["label"] for key, setup in report["levels"][0]["setups"].items()}
+    sizes = [f"{level['passages']:,} passages" for level in report["levels"]]
+    lines = ["Recall@5 and MRR@5 on the 50 test questions as the catalogue grows:", ""]
+    lines.append("| Setup | " + " | ".join(sizes) + " |")
+    lines.append("|---|" + "---|" * len(sizes))
+    for key, label in labels.items():
+        cells = [f"{lv['setups'][key]['hits']}/{n} ({lv['setups'][key]['mrr_at_5']:.3f})" for lv in report["levels"]]
+        lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    for title, categories in SCALE_PANELS[1:]:
+        lines += ["", f"{title} (hits / questions):", "", "| Setup | " + " | ".join(sizes) + " |",
+                  "|---|" + "---|" * len(sizes)]
+        for key, label in labels.items():
+            cells = ["{}/{}".format(*_share(lv["setups"][key], categories)) for lv in report["levels"]]
+            lines.append(f"| {label} | " + " | ".join(cells) + " |")
+    # Latency is in scale_test.json but not tabulated: one pass per question on a shared
+    # machine was too noisy to compare across corpus sizes.
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     results = Path(config.RESULTS_DIR)
+    scale_path = results / "scale_test.json"
+    if scale_path.exists():
+        scale = json.loads(scale_path.read_text(encoding="utf-8"))
+        if len(scale["levels"]) > 1 and all(len(lv["setups"]) == len(scale["levels"][0]["setups"]) for lv in scale["levels"]):
+            scale_chart(scale, results / "scale_recall.png")
+            (results / "scale_summary.md").write_text(scale_markdown(scale), encoding="utf-8")
     report = json.loads((results / "eval_test.json").read_text(encoding="utf-8"))
     accuracy_vs_latency(report, results / "accuracy_vs_latency.png")
     recall_by_category(report, results / "recall_by_category.png")
