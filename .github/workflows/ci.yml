@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        # The CPU build of PyTorch is a fraction of the default download, and the tests
+        # use stand-in models, so no GPU and no model download is needed.
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Test
+        run: pytest
+      - name: Data is reproducible from its generators
+        run: |
+          python scripts/build_corpus.py
+          python scripts/build_distractors.py
+          git diff --exit-code data/

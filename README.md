@@ -1,5 +1,7 @@
 # Hybrid Search + Reranking Engine
 
+[![CI](https://github.com/piterramon33/hybrid-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/piterramon33/hybrid-search-engine/actions/workflows/ci.yml)
+
 A retrieval engine that runs keyword search (BM25) and vector search over the same
 passages, merges the two rankings with reciprocal rank fusion, and reranks the top
 candidates with a cross-encoder. It ships with a 50-question evaluation that compares
