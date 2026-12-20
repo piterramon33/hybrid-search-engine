@@ -49,6 +49,31 @@ def test_scale_test_entries_cannot_answer_a_question():
         assert not ("316 stainless" in text and "pneumatic" in text and "size dn50," in text)
 
 
+def test_fault_code_entries_are_new_codes_on_unrelated_topics():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "build_fault_distractors", DATA.parent / "scripts" / "build_fault_distractors.py"
+    )
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+
+    base = load_passages(DATA / "corpus.jsonl")
+    extra = load_passages(DATA / "fault_distractors.jsonl")
+    assert len(extra) >= 400
+    assert len({p.id for p in extra}) == len(extra)
+    assert not {p.id for p in base} & {p.id for p in extra}, "a code number was reused"
+    assert {p.kind for p in extra} == {"fault"}
+    gold = {g for name in ("test.jsonl", "dev.jsonl") for q in load_questions(DATA / "eval" / name) for g in q.gold}
+    assert not gold & {p.id for p in extra}
+    for passage in extra:
+        # Same wording as the original fault passages, and no banned topic.
+        code = passage.id.split(":", 1)[1]
+        assert passage.title.startswith(f"{code}: ")
+        assert passage.text.startswith(f"Code {code} on ")
+        assert not generator.is_banned(f"{passage.title} {passage.text}"), passage.id
+
+
 def test_dev_and_test_questions_do_not_overlap():
     test = {q.question.lower() for q in load_questions(DATA / "eval" / "test.jsonl")}
     dev = {q.question.lower() for q in load_questions(DATA / "eval" / "dev.jsonl")}

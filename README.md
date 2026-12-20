@@ -38,6 +38,9 @@ What the numbers support:
   questions, a difference of one or two questions is not a difference.
 - **Hybrid fixes the questions vector search gets wrong on exact codes and rare terms**,
   and plain RRF pays for it on paraphrased questions. The gains and losses cancel out.
+- **That fix does not survive a larger set of look-alikes.** With 505 more fault codes,
+  BM25 still ranks `F-021` first, but plain RRF drops it out of the top 5. See the
+  [fault-code test](#fault-code-test-where-fusion-buries-the-right-answer).
 - **Reranking improves ordering, not coverage.** The right passage is first for 38
   questions instead of 32 and MRR rises from 0.751 to 0.804, but recall@5 drops by one
   and the reranker costs roughly 20 to 70 times the latency on a CPU.
@@ -98,8 +101,11 @@ article, so product passages crowd out the top 5. The per-question rankings are 
 ### What I take from it
 
 - If users type codes, part numbers or names, vector search alone can silently return
-  the wrong sibling, as it did for fault `F-021`. It got most codes right, so the risk
-  is occasional, and adding BM25 removes it for about a millisecond.
+  the wrong sibling, as it did for fault `F-021`. BM25 gets these right at every corpus
+  size tested, but fusing it with RRF is not enough to keep them: once there are many
+  look-alikes, passages that are mediocre in both lists outscore the one BM25 put first.
+  I would send a query that contains a known code to an exact match before any fusion.
+  That is a recommendation from the failure below, not something measured here.
 - If they mostly describe a problem in their own words, equal-weight fusion costs
   accuracy. Weight it, or decide per query whether the keyword leg gets a vote.
 - A reranker is worth its latency when the first result matters most (an answer box, or
@@ -158,15 +164,71 @@ Recall@5 on the 50 test questions, with MRR@5 in brackets:
 
 So the tie is not explained by the size of the product catalogue, at least up to 2,507
 passages. The test has a blind spot: it grew the product families, where vector search
-was already right, and not the fault codes, where it was wrong. Vector search's one miss
-on an exact code is `F-021`, among 16 fault codes that were left as they were. I am not
-adding fault codes now, because that would be redesigning the test after seeing its
-result. Also not covered: catalogues of tens of thousands of entries, codes that appear once in a
-long document instead of in the title and first sentence of a short passage, and other
-embedding models.
+was already right, and not the fault codes, where it was wrong. The next section covers
+that. Also not covered: catalogues of tens of thousands of entries, codes that appear
+once in a long document instead of in the title and first sentence of a short passage,
+and other embedding models.
 Latency was recorded but is not reported here, because a single timed pass on a shared
 machine was too noisy to compare across sizes. Numbers: [results/scale_summary.md](results/scale_summary.md)
 and [results/scale_test.json](results/scale_test.json).
+
+## Fault-code test: where fusion buries the right answer
+
+**This test was designed after seeing the results above**, to stress the one exact code
+vector search had missed. Read it as a targeted stress test, not as an independent
+confirmation.
+
+[scripts/build_fault_distractors.py](scripts/build_fault_distractors.py) adds 505 fault
+codes in the same four families and the same wording as the original 46. Every code
+number is new, and topics that could answer one of the 50 test questions are filtered
+out by a list of banned terms that the tests enforce. Questions, right answers, models
+and fusion settings are unchanged.
+
+Recall@5 on the 50 test questions, with MRR@5 in brackets:
+
+| Setup | 325 passages | 830 (+ fault codes) | 3,012 (+ fault codes and products) |
+|---|---|---|---|
+| Vector only (baseline) | 44/50 (0.751) | 44/50 (0.741) | 43/50 (0.730) |
+| BM25 only | 38/50 (0.694) | 37/50 (0.687) | 37/50 (0.687) |
+| Hybrid, plain RRF | 44/50 (0.744) | 42/50 (0.733) | 42/50 (0.753) |
+| Hybrid, tuned RRF | 44/50 (0.781) | 44/50 (0.753) | 44/50 (0.766) |
+| Hybrid + rerank top 20 | 43/50 (0.804) | 40/50 (0.780) | 41/50 (0.775) |
+
+![Recall as fault codes are added](results/scale_faults_recall.png)
+
+I expected vector search to lose hits and hybrid to hold. It went the other way: vector
+search lost one hit, and only at the largest size (`t23`), while plain RRF lost two and
+the reranked setup three as soon as the fault codes were added. Plain RRF lost the two
+identifier questions that BM25 had been rescuing, and the reason is visible in where each step ranked the right passage
+([results/fault_leg_ranks.json](results/fault_leg_ranks.json)):
+
+| Question | Passages | Vector | BM25 | Plain RRF | Tuned RRF |
+|---|---|---|---|---|---|
+| *What does fault F-021 mean on the drive?* | 325 | 12 | **1** | 2 | 10 |
+| | 830 | 44 | **1** | 11 | 27 |
+| *When is a dV/dt filter required?* | 325 | 16 | **1** | 3 | 13 |
+| | 830 | 49 | **1** | 6 | 29 |
+
+- **Vector search did get worse on these two**, as guessed: the right passage fell from
+  rank 12 to 44 and from 16 to 49. Recall@5 hides it, because both were already misses.
+- **RRF rewards agreement over certainty.** With `k = 60`, first place in one list is
+  worth 1/61 and fifteenth place is worth 1/75, barely less. A passage that is fifteenth
+  in both lists therefore beats one that is first for BM25 and 44th for vector search.
+  RRF sees only ranks, so it cannot tell that BM25's first place was an exact code match.
+- **The reranker never saw them.** It reads the top 20 of the tuned fusion, where these
+  passages are now at ranks 27 and 29. At 325 passages candidate recall was not the
+  limit; here it is, with the right passage in the pool for 45 questions instead of 48.
+- **The third hit the reranker lost was its own doing.** For *"The motor spins but
+  nothing comes out after I switch it on"*, the right article was second in its pool and
+  it preferred four of the new fault codes.
+- **Tuned RRF kept its 44 hits** because it is nearly vector only: it had already missed
+  both identifier questions at 325 passages.
+
+Two or three questions out of 50 is a small difference, and I would not rank the setups
+on it. The mechanism is arithmetic, though, and applies to any corpus with many
+near-identical entries. All numbers: [results/scale_faults_summary.md](results/scale_faults_summary.md)
+and [results/scale_faults.json](results/scale_faults.json). Latency was not measured in
+this test.
 
 ## Fusion tuning
 
@@ -224,10 +286,12 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate        macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                               # 49 tests, no models needed
+pytest                               # 53 tests, no models needed
 python -m hybridsearch.tune          # fusion grid on the dev questions
 python -m hybridsearch.evaluate      # all setups on the 50 test questions
 python -m hybridsearch.scale         # the same questions at 325, 1,000 and 2,507 passages
+python -m hybridsearch.scale --condition faults   # the same questions with 505 more fault codes
+python scripts/fault_leg_ranks.py    # where each step ranked the right passage
 python -m hybridsearch.charts        # charts and results/summary.md
 uvicorn hybridsearch.api:app         # API docs at http://127.0.0.1:8000/docs
 ```
@@ -277,7 +341,9 @@ localhost or put it behind your own access control.
   samples). Model loading is excluded. CPU only: Intel laptop, PyTorch 2.15, no GPU.
 - **Rerank cost.** The reranker is a local model, so its cost is compute: a mean of 0.6
   to 1.1 s per query for 20 candidates and 1.2 to 2.3 s for 50 on this machine. A hosted
-  reranker would trade that for a per-search fee, which was not measured.
+  reranker would trade that for a usage fee. `python -m hybridsearch.cohere_eval` runs
+  that comparison with Cohere Rerank and your own API key; it has not been run yet, so
+  there are no Cohere numbers here.
 - **Zero-result queries.** None, in any setup. BM25 returns nothing only when no query
   word occurs anywhere in the corpus, and every test question shares at least one word
   with some passage. That is a property of these questions, not evidence about the
@@ -290,8 +356,8 @@ localhost or put it behind your own access control.
   each. They show a pattern, not a measured effect size.
 - **I wrote the corpus and the questions.** The mix of question types sets the headline
   numbers: more code questions would favour BM25, more paraphrases would favour vectors.
-- **The corpus is small.** The main evaluation uses 325 passages and the scale test
-  stops at 2,507. Neither says what happens at tens of thousands.
+- **The corpus is small.** The main evaluation uses 325 passages and the larger tests
+  stop at 3,012. None of them says what happens at tens of thousands.
 - **One embedding model and one reranker**, both small and general-purpose. A reranker
   tuned for the domain may not show the product-passage flooding seen here.
 - **Latency was measured on a shared laptop.** Retrieval timings were stable across two
@@ -307,11 +373,13 @@ data/corpus.jsonl            325 passages (generated by scripts/build_corpus.py)
 data/eval/test.jsonl         50 test questions with gold passage IDs
 data/eval/dev.jsonl          30 dev questions used for tuning
 data/distractors.jsonl       2,182 extra catalogue entries for the scale test
+data/fault_distractors.jsonl 505 extra fault codes for the fault-code test
 src/hybridsearch/            text, bm25, vector, fusion, rerank, engine, api,
-                             metrics, tune, evaluate, scale, charts
-tests/                       49 tests with stand-in models (offline, a few seconds)
+                             metrics, tune, evaluate, scale, charts, cohere_eval
+tests/                       53 tests with stand-in models (offline, a few seconds)
 results/                     eval_test.json, eval_test_run1.json, tuning_dev.json,
-                             scale_test.json, the summaries and the four charts
+                             scale_test.json, scale_faults.json, fault_leg_ranks.json,
+                             the summaries and the five charts
 ```
 
 ## License

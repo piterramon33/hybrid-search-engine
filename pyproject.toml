@@ -22,7 +22,9 @@ dependencies = [
 
 [project.optional-dependencies]
 charts = ["matplotlib>=3.9"]
-dev = ["pytest>=8.0", "httpx>=0.27", "matplotlib>=3.9"]
+# Cohere's hosted reranker, for the comparison in hybridsearch.cohere_eval.
+cohere = ["cohere>=5"]
+dev =["pytest>=8.0", "httpx>=0.27", "matplotlib>=3.9"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/hybridsearch"]

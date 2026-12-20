@@ -329,7 +329,16 @@ def _share(setup: dict, categories: list[str]) -> tuple[int, int]:
     return sum(c["hits"] for c in cells), sum(c["n"] for c in cells)
 
 
-def scale_chart(report: dict, out: Path) -> None:
+def _level_names(report: dict) -> list[str]:
+    """Tick label per corpus size; the fault-code test also says what was added."""
+    names = [f"{level['passages']:,}" for level in report["levels"]]
+    if report["meta"].get("condition") == "faults":
+        added = ["base", "+ fault codes", "+ fault codes\n+ products"]
+        names = [f"{name}\n{what}" for name, what in zip(names, added)]
+    return names
+
+
+def scale_chart(report: dict, out: Path, heading: str = "Same 50 questions, larger catalogue") -> None:
     """Recall@5 as the catalogue grows: one panel per group of question types."""
     levels = report["levels"]
     positions = list(range(len(levels)))
@@ -355,7 +364,7 @@ def scale_chart(report: dict, out: Path) -> None:
                         arrowprops={"arrowstyle": "-", "color": AXIS, "linewidth": 0.8, "shrinkB": 5})
         ax.set_xlim(-0.2, positions[-1] + 1.15)
         ax.set_xticks(positions)
-        ax.set_xticklabels([f"{level['passages']:,}" for level in levels])
+        ax.set_xticklabels(_level_names(report))
         ax.set_xlabel("Passages in the corpus")
         ax.set_ylim(0.0, 1.25)
         ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
@@ -369,7 +378,7 @@ def scale_chart(report: dict, out: Path) -> None:
     ]
     fig.legend(handles=handles, loc="upper right", ncol=len(handles), frameon=False, fontsize=9,
                bbox_to_anchor=(0.995, 0.985))
-    fig.suptitle("Same 50 questions, larger catalogue", x=0.008, ha="left", fontsize=13, color=INK)
+    fig.suptitle(heading, x=0.008, ha="left", fontsize=13, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(out, dpi=160)
     plt.close(fig)
@@ -378,7 +387,9 @@ def scale_chart(report: dict, out: Path) -> None:
 def scale_markdown(report: dict) -> str:
     n = report["meta"]["questions"]
     labels = {key: setup["label"] for key, setup in report["levels"][0]["setups"].items()}
-    sizes = [f"{level['passages']:,} passages" for level in report["levels"]]
+    sizes = [name.replace("\n", " ") for name in _level_names(report)]
+    if report["meta"].get("condition") != "faults":
+        sizes = [f"{size} passages" for size in sizes]
     lines = ["Recall@5 and MRR@5 on the 50 test questions as the catalogue grows:", ""]
     lines.append("| Setup | " + " | ".join(sizes) + " |")
     lines.append("|---|" + "---|" * len(sizes))
@@ -404,6 +415,13 @@ def main() -> None:
         if len(scale["levels"]) > 1 and all(len(lv["setups"]) == len(scale["levels"][0]["setups"]) for lv in scale["levels"]):
             scale_chart(scale, results / "scale_recall.png")
             (results / "scale_summary.md").write_text(scale_markdown(scale), encoding="utf-8")
+    faults_path = results / "scale_faults.json"
+    if faults_path.exists():
+        faults = json.loads(faults_path.read_text(encoding="utf-8"))
+        if len(faults["levels"]) == 3 and all(len(lv["setups"]) == len(faults["levels"][0]["setups"]) for lv in faults["levels"]):
+            scale_chart(faults, results / "scale_faults_recall.png",
+                        heading="Same 50 questions, with 505 look-alike fault codes added")
+            (results / "scale_faults_summary.md").write_text(scale_markdown(faults), encoding="utf-8")
     report = json.loads((results / "eval_test.json").read_text(encoding="utf-8"))
     accuracy_vs_latency(report, results / "accuracy_vs_latency.png")
     recall_by_category(report, results / "recall_by_category.png")

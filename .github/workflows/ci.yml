@@ -33,4 +33,5 @@ jobs:
         run: |
           python scripts/build_corpus.py
           python scripts/build_distractors.py
+          python scripts/build_fault_distractors.py
           git diff --exit-code data/

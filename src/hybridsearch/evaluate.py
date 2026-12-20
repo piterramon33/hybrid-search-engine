@@ -16,6 +16,7 @@ import argparse
 import json
 import platform
 import statistics
+from collections.abc import Callable
 from datetime import date
 from importlib.metadata import version
 from pathlib import Path
@@ -46,7 +47,20 @@ def build_setups(tuned: dict) -> list[dict]:
     ]
 
 
-def run_setup(engine: SearchEngine, questions: list[Question], setup: dict, repeats: int) -> dict:
+def run_setup(
+    engine: SearchEngine,
+    questions: list[Question],
+    setup: dict,
+    repeats: int,
+    pause: Callable[[], None] | None = None,
+) -> dict:
+    """Score one setup.
+
+    ``repeats`` is how many timed passes follow the accuracy pass. With 0 there is no
+    separate latency pass: latency comes from the accuracy pass itself, which is how
+    the rate-limited hosted reranker is measured. ``pause``, when given, runs before
+    every search and is not timed.
+    """
     params = setup["params"]
     top_k = config.TOP_K
     pool_depth = params.get("rerank_depth")
@@ -57,8 +71,12 @@ def run_setup(engine: SearchEngine, questions: list[Question], setup: dict, repe
     zero_results = 0
     keyword_leg_empty = 0
     pairs = []
+    first_pass_timings = []
     for question in questions:
+        if pause:
+            pause()
         result = engine.search(question.question, top_k=top_k, **params)
+        first_pass_timings.append(result.timings_ms)
         ids = [hit.passage.id for hit in result.hits]
         rank = first_hit_rank(ids, question.gold, top_k)
         ranks.append(rank)
@@ -70,17 +88,26 @@ def run_setup(engine: SearchEngine, questions: list[Question], setup: dict, repe
         per_question.append({"id": question.id, "category": question.category, "rank": rank, "top": ids})
 
     # Latency pass.
-    for question in questions[:5]:
-        engine.search(question.question, top_k=top_k, **params)
     totals: list[float] = []
     stages: dict[str, list[float]] = {}
-    for _ in range(repeats):
-        for question in questions:
-            timings = engine.search(question.question, top_k=top_k, **params).timings_ms
-            totals.append(timings["total"])
-            for stage, value in timings.items():
-                if stage != "total":
-                    stages.setdefault(stage, []).append(value)
+
+    def record(timings: dict[str, float]) -> None:
+        totals.append(timings["total"])
+        for stage, value in timings.items():
+            if stage != "total":
+                stages.setdefault(stage, []).append(value)
+
+    if repeats == 0:
+        for timings in first_pass_timings:
+            record(timings)
+    else:
+        for question in questions[:5]:
+            engine.search(question.question, top_k=top_k, **params)
+        for _ in range(repeats):
+            for question in questions:
+                if pause:
+                    pause()
+                record(engine.search(question.question, top_k=top_k, **params).timings_ms)
 
     by_category = {}
     for category in CATEGORIES:

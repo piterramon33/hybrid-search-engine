@@ -1,0 +1,74 @@
+[
+  {
+    "passages": 325,
+    "id": "t05",
+    "question": "What does fault F-021 mean on the drive?",
+    "vector": 12,
+    "bm25": 1,
+    "plain_rrf": 2,
+    "tuned_rrf": 10
+  },
+  {
+    "passages": 325,
+    "id": "t24",
+    "question": "When is a dV/dt filter required?",
+    "vector": 16,
+    "bm25": 1,
+    "plain_rrf": 3,
+    "tuned_rrf": 13
+  },
+  {
+    "passages": 325,
+    "id": "t26",
+    "question": "The motor spins but nothing comes out after I switch it on",
+    "vector": 2,
+    "bm25": 5,
+    "plain_rrf": 1,
+    "tuned_rrf": 2
+  },
+  {
+    "passages": 325,
+    "id": "t29",
+    "question": "The flow sensor display jumps around since we fitted it in a plastic line",
+    "vector": 2,
+    "bm25": 1,
+    "plain_rrf": 1,
+    "tuned_rrf": 2
+  },
+  {
+    "passages": 830,
+    "id": "t05",
+    "question": "What does fault F-021 mean on the drive?",
+    "vector": 44,
+    "bm25": 1,
+    "plain_rrf": 11,
+    "tuned_rrf": 27
+  },
+  {
+    "passages": 830,
+    "id": "t24",
+    "question": "When is a dV/dt filter required?",
+    "vector": 49,
+    "bm25": 1,
+    "plain_rrf": 6,
+    "tuned_rrf": 29
+  },
+  {
+    "passages": 830,
+    "id": "t26",
+    "question": "The motor spins but nothing comes out after I switch it on",
+    "vector": 2,
+    "bm25": 3,
+    "plain_rrf": 1,
+    "tuned_rrf": 2
+  },
+  {
+    "passages": 830,
+    "id": "t29",
+    "question": "The flow sensor display jumps around since we fitted it in a plastic line",
+    "vector": 4,
+    "bm25": 7,
+    "plain_rrf": 2,
+    "tuned_rrf": 4
+  }
+]
