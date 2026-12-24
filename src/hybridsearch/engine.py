@@ -27,6 +27,7 @@ class Hit:
     bm25_rank: int | None = None
     vector_rank: int | None = None
     rerank_score: float | None = None
+    exact_match: bool = False
 
 
 @dataclass
@@ -88,6 +89,8 @@ class SearchEngine:
         vector_weight: float = config.VECTOR_WEIGHT,
         rrf_k: int = config.RRF_K,
         rerank_depth: int = config.RERANK_DEPTH,
+        exact_match: bool = False,
+        exact_max_passages: int = config.EXACT_MAX_PASSAGES,
     ) -> SearchResult:
         if mode not in MODES:
             raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
@@ -133,18 +136,31 @@ class SearchEngine:
         else:
             ordered = vector_hits if use_vector else bm25_hits
 
+        # Exact-match routing: passages that contain a rare identifier from the query
+        # go first, ahead of fusion and reranking, which only order the rest.
+        pinned: list[int] = []
+        if exact_match and use_bm25:
+            t = time.perf_counter()
+            pinned = self.bm25.exact_matches(query, exact_max_passages)
+            fused_score = dict(ordered)
+            ordered = [(position, fused_score.get(position, 0.0)) for position in pinned] + [
+                pair for pair in ordered if pair[0] not in set(pinned)
+            ]
+            timings["exact_match"] = _ms(t)
+
         candidate_ids = [self.passages[position].id for position, _ in ordered]
         rerank_scores: dict[int, float] = {}
         reranked_pairs = 0
         if rerank:
-            pool = ordered[:rerank_depth]
+            head, ordered = ordered[:len(pinned)], ordered[len(pinned):]
+            pool = ordered[:max(0, rerank_depth - len(pinned))]
             t = time.perf_counter()
             scores = self.reranker.score(query, [self._texts[position] for position, _ in pool])
             timings["rerank"] = _ms(t)
             reranked_pairs = len(pool)
             rerank_scores = {position: score for (position, _), score in zip(pool, scores)}
             # Stable sort: equal scores keep their fused order.
-            ordered = sorted(
+            ordered = head + sorted(
                 ((position, rerank_scores[position]) for position, _ in pool),
                 key=lambda pair: -pair[1],
             )
@@ -158,6 +174,7 @@ class SearchEngine:
                 bm25_rank=bm25_rank.get(position),
                 vector_rank=vector_rank.get(position),
                 rerank_score=rerank_scores.get(position),
+                exact_match=position in pinned,
             )
             for rank, (position, score) in enumerate(ordered[:top_k], start=1)
         ]

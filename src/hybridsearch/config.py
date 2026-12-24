@@ -30,5 +30,9 @@ RRF_K = int(os.environ.get("HYBRID_RRF_K", "60"))
 
 # How deep each retriever goes before fusion, and how many fused results are reranked.
 CANDIDATES = 50
+
+# Exact-match routing (off by default): an identifier from the query that occurs in at
+# most this many passages puts those passages first. Fixed at 3 before it was measured.
+EXACT_MAX_PASSAGES = 3
 RERANK_DEPTH = 50
 TOP_K = 5

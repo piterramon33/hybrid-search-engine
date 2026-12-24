@@ -24,6 +24,10 @@ class SearchRequest(BaseModel):
         description="Share of the fusion weight given to vector search; BM25 gets the rest.",
     )
     rrf_k: int = Field(default=config.RRF_K, ge=1, le=1000)
+    exact_match: bool = Field(
+        default=False,
+        description="Put passages that contain a rare identifier from the query (such as F-021) first.",
+    )
     rerank_depth: int = Field(
         default=config.RERANK_DEPTH, ge=5, le=100,
         description="How many fused candidates the reranker reads.",
@@ -40,6 +44,7 @@ class HitOut(BaseModel):
     bm25_rank: int | None
     vector_rank: int | None
     rerank_score: float | None
+    exact_match: bool
 
 
 class SearchResponse(BaseModel):
@@ -90,6 +95,7 @@ def create_app(engine: SearchEngine | None = None) -> FastAPI:
             vector_weight=body.vector_weight,
             rrf_k=body.rrf_k,
             rerank_depth=body.rerank_depth,
+            exact_match=body.exact_match,
         )
         return SearchResponse(
             query=result.query,
@@ -107,6 +113,7 @@ def create_app(engine: SearchEngine | None = None) -> FastAPI:
                     bm25_rank=hit.bm25_rank,
                     vector_rank=hit.vector_rank,
                     rerank_score=hit.rerank_score,
+                    exact_match=hit.exact_match,
                 )
                 for hit in result.hits
             ],

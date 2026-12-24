@@ -41,6 +41,12 @@ What the numbers support:
 - **That fix does not survive a larger set of look-alikes.** With 505 more fault codes,
   BM25 still ranks `F-021` first, but plain RRF drops it out of the top 5. See the
   [fault-code test](#fault-code-test-where-fusion-buries-the-right-answer).
+- **One change does beat vector search: exact-match routing.** Putting passages that
+  contain a rare identifier from the query first, before fusion, takes tuned RRF to
+  46/50 at every corpus size tested, against 43 to 44 for vector search. That rule was
+  designed after seeing these failures; see
+  [exact-match routing](#exact-match-routing-a-fix-for-the-buried-identifier) for what
+  that does and does not prove.
 - **Reranking improves ordering, not coverage.** The right passage is first for 38
   questions instead of 32 and MRR rises from 0.751 to 0.804, but recall@5 drops by one
   and the reranker costs roughly 20 to 70 times the latency on a CPU.
@@ -104,8 +110,10 @@ article, so product passages crowd out the top 5. The per-question rankings are 
   the wrong sibling, as it did for fault `F-021`. BM25 gets these right at every corpus
   size tested, but fusing it with RRF is not enough to keep them: once there are many
   look-alikes, passages that are mediocre in both lists outscore the one BM25 put first.
-  I would send a query that contains a known code to an exact match before any fusion.
-  That is a recommendation from the failure below, not something measured here.
+  Sending a query that contains a rare identifier to an exact match before any fusion
+  fixed it here (see [exact-match routing](#exact-match-routing-a-fix-for-the-buried-identifier)),
+  at the cost of moving the right answer from first to second place when a question
+  names a product but asks about something else.
 - If they mostly describe a problem in their own words, equal-weight fusion costs
   accuracy. Weight it, or decide per query whether the keyword leg gets a vote.
 - A reranker is worth its latency when the first result matters most (an answer box, or
@@ -230,6 +238,68 @@ near-identical entries. All numbers: [results/scale_faults_summary.md](results/s
 and [results/scale_faults.json](results/scale_faults.json). Latency was not measured in
 this test.
 
+## Exact-match routing: a fix for the buried identifier
+
+**Designed after the fault-code test, to fix the two questions it lost.** That makes the
+test-set numbers below in-sample for those two questions; the dev-set check after the
+table is the out-of-sample evidence.
+
+The rule ([bm25.py](src/hybridsearch/bm25.py), `exact_match=True` in
+[engine.py](src/hybridsearch/engine.py)): if the query contains a compound identifier,
+meaning letters or digits joined by `-`, `.` or `/` as in `F-021`, `2.4.1` or `dV/dt`,
+and that identifier occurs in at most 3 passages, those passages go first, ordered by
+BM25. Fusion and the reranker order everything after them. A compound that many
+passages share, such as `m3/h` or `0.5`, is not treated as an identifier. The one
+setting, 3 passages, was fixed before the first run and never changed. The routing is
+off by default.
+
+Recall@5 on the 50 test questions, with MRR@5 in brackets, at the three corpus sizes of
+the fault-code test:
+
+| Setup | 325 passages | 830 | 3,012 |
+|---|---|---|---|
+| Vector only (baseline) | 44/50 (0.751) | 44/50 (0.741) | 43/50 (0.730) |
+| Hybrid, plain RRF | 44/50 (0.744) | 42/50 (0.733) | 42/50 (0.753) |
+| ... + exact match | 44/50 (0.767) | 44/50 (0.763) | 44/50 (0.783) |
+| Hybrid, tuned RRF | 44/50 (0.781) | 44/50 (0.753) | 44/50 (0.766) |
+| ... + exact match | **46/50 (0.817)** | **46/50 (0.788)** | **46/50 (0.802)** |
+| Hybrid + rerank top 20 | 43/50 (0.804) | 40/50 (0.780) | 41/50 (0.775) |
+| ... + exact match | 43/50 (0.820) | 42/50 (0.820) | 43/50 (0.825) |
+
+The rows without exact matching reproduce the fault-code test rank for rank.
+
+- **What it fixes:** questions that ask about one identifier. *What does fault F-021
+  mean?*, *When is a dV/dt filter required?* and *What changed in HC firmware 2.4.1?*
+  move to rank 1 in every hybrid setup and at every size, including the cases where
+  fusion had pushed them out of the top 5.
+- **What it costs:** questions that name a product but ask about something else. For
+  *Does the PT-016-L need a shielded cable for IO-Link?* the product's own passage is
+  pinned first and the article that answers it drops from rank 1 to 2. The same happens
+  to *The HX-40C shakes badly...* with tuned RRF and to the HP-101 calibration question
+  with the reranker. No hit was lost to this: the right passage stayed in the top 5
+  every time.
+- **Tuned RRF with exact match is the first setup here that beats vector search on
+  recall@5**, by 2 or 3 questions out of 50. Those are the two identifier questions,
+  plus `t23` at 3,012 passages, where vector search alone dropped a question that tuned
+  RRF kept.
+- **Exact matching does not help with codes written without a separator**, such as
+  `DN50` or `CR2032`. The tokenizer keeps those as plain words, so they are never
+  treated as identifiers.
+
+**Out-of-sample check on the 30 dev questions**, which played no part in designing the
+rule ([results/exact_match_dev.json](results/exact_match_dev.json)). The dev set is
+easy: vector search alone finds 30/30 at 325 passages, so there is little to gain.
+Recall@5 did not change for any setup. The ranks moved in the same two ways as on the
+test set: code lookups (*What is F-042?*, *E-1010 error on the controller*, *E-2041
+keeps appearing...*) moved up to rank 1, and one question that names a product but asks
+about something else (*DM-008-16P overdoses because the tank sits above the injection
+point*) dropped from rank 1 to 2. With the reranker at 830 passages, exact
+matching moved one code lookup up and nothing down. This supports the rule doing what it was designed to do on
+questions it was not designed around; with this few questions, it does not measure how
+much it helps.
+
+Numbers: [results/exact_match.json](results/exact_match.json).
+
 ## Fusion tuning
 
 The fusion weight and the RRF constant `k` were tuned on a separate set of 30 dev
@@ -286,12 +356,14 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate        macOS/Linux: source .venv/bin/activate
 pip install -e ".[dev]"
 
-pytest                               # 53 tests, no models needed
+pytest                               # 61 tests, no models needed
 python -m hybridsearch.tune          # fusion grid on the dev questions
 python -m hybridsearch.evaluate      # all setups on the 50 test questions
 python -m hybridsearch.scale         # the same questions at 325, 1,000 and 2,507 passages
 python -m hybridsearch.scale --condition faults   # the same questions with 505 more fault codes
 python scripts/fault_leg_ranks.py    # where each step ranked the right passage
+python -m hybridsearch.exact_eval    # exact-match routing on the test questions
+python -m hybridsearch.exact_eval --questions dev   # the same on the dev questions
 python -m hybridsearch.charts        # charts and results/summary.md
 uvicorn hybridsearch.api:app         # API docs at http://127.0.0.1:8000/docs
 ```
@@ -314,11 +386,12 @@ timings_ms: embed 26.6, vector_search 1.6, bm25_search 0.8, fusion 0.1, total 29
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /search` | `query`, plus optional `mode` (`vector`, `bm25`, `hybrid`, `vector_rerank`, `hybrid_rerank`), `top_k`, `vector_weight`, `rrf_k`, `rerank_depth` |
+| `POST /search` | `query`, plus optional `mode` (`vector`, `bm25`, `hybrid`, `vector_rerank`, `hybrid_rerank`), `top_k`, `vector_weight`, `rrf_k`, `rerank_depth`, `exact_match` |
 | `GET /health` | Corpus size, model names, available modes |
 
-The API defaults to plain RRF (`vector_weight` 0.5, `rrf_k` 60). Both can be set per
-request or through `HYBRID_VECTOR_WEIGHT` and `HYBRID_RRF_K`. Other settings are in
+The API defaults to plain RRF (`vector_weight` 0.5, `rrf_k` 60), with exact matching
+off; each hit says whether it was placed by an exact match. All three can be set per
+request, and the first two also through `HYBRID_VECTOR_WEIGHT` and `HYBRID_RRF_K`. Other settings are in
 [config.py](src/hybridsearch/config.py). The server has no authentication; keep it on
 localhost or put it behind your own access control.
 
@@ -375,10 +448,12 @@ data/eval/dev.jsonl          30 dev questions used for tuning
 data/distractors.jsonl       2,182 extra catalogue entries for the scale test
 data/fault_distractors.jsonl 505 extra fault codes for the fault-code test
 src/hybridsearch/            text, bm25, vector, fusion, rerank, engine, api,
-                             metrics, tune, evaluate, scale, charts, cohere_eval
-tests/                       53 tests with stand-in models (offline, a few seconds)
+                             metrics, tune, evaluate, scale, exact_eval, charts,
+                             cohere_eval
+tests/                       61 tests with stand-in models (offline, a few seconds)
 results/                     eval_test.json, eval_test_run1.json, tuning_dev.json,
                              scale_test.json, scale_faults.json, fault_leg_ranks.json,
+                             exact_match.json, exact_match_dev.json,
                              the summaries and the five charts
 ```
 

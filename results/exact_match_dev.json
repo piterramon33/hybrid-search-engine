@@ -1,0 +1,5708 @@
+{
+  "meta": {
+    "date": "2026-12-24",
+    "questions": 30,
+    "question_file": "dev.jsonl",
+    "top_k": 5,
+    "exact_max_passages": 3,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "query_prompt": "Represent this sentence for searching relevant passages: ",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "tuned_fusion": {
+      "vector_weight": 0.9,
+      "rrf_k": 10
+    },
+    "levels": "325 base; 830 with 505 extra fault codes; 3,012 with those and 2,182 extra products",
+    "latency": "not measured"
+  },
+  "levels": [
+    {
+      "passages": 325,
+      "setups": {
+        "vector": {
+          "label": "Vector only (baseline)",
+          "params": {
+            "mode": "vector"
+          },
+          "n": 30,
+          "hits": 30,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.9233333333333333,
+          "rank_1": 26,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": null,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 10,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.8699999999999999
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-022",
+                "err:F-012",
+                "prod:FH-20-S"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:PT-100-V",
+                "prod:TS-P1-250"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:E-1002",
+                "err:E-1010",
+                "err:E-4001",
+                "err:E-1001",
+                "err:E-1021"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-1022",
+                "rel:HP-1.4.2"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "prod:CB-VF-SH-25M",
+                "prod:CB-VF-SH-50M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:thermocouple-cable",
+                "kb:rtd-wiring",
+                "err:W-204",
+                "err:E-3002",
+                "prod:TS-K-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:vfd-param-backup",
+                "kb:default-ip",
+                "kb:pressure-zero-drift",
+                "err:E-1022",
+                "err:E-2050"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "err:A-02",
+                "kb:decontamination",
+                "kb:disposal"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "kb:pulsation-dampener",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:E-1010",
+                "kb:plc-battery",
+                "err:E-2061",
+                "kb:pressure-zero-drift"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:returns"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-16P",
+                "prod:DM-002-16T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-2042",
+                "err:W-204",
+                "err:E-1001"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:FM-4.1.2"
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "label": "Hybrid, plain RRF",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.5,
+            "rrf_k": 60
+          },
+          "n": 30,
+          "hits": 29,
+          "recall_at_5": 0.9666666666666667,
+          "mrr_at_5": 0.8677777777777779,
+          "rank_1": 24,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 9,
+              "recall_at_5": 0.9,
+              "mrr_at_5": 0.6533333333333333
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-80P",
+                "prod:HX-80S",
+                "prod:HX-40P",
+                "prod:HX-100S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-022",
+                "err:F-012",
+                "prod:FH-20-S"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-25M",
+                "prod:BV-80M",
+                "prod:BV-40M",
+                "prod:BV-15E"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:PT-250-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:E-1002",
+                "err:E-1010",
+                "err:F-081",
+                "err:E-2050",
+                "prod:HC-100"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.0",
+                "rel:VF-1.9.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-001-P20",
+                "prod:FE-010-P10",
+                "prod:FE-001-M10",
+                "prod:FE-100-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-XCOM2",
+                "prod:HC-X8DI",
+                "prod:HC-XIOL4"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "rel:HP-1.4.2",
+                "rel:HP-1.4.0",
+                "rel:VF-1.9.1",
+                "rel:FM-4.1.0"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:metering-calibration",
+                "kb:cancellation",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "err:W-204",
+                "prod:BV-15M",
+                "err:E-1001",
+                "prod:TS-P1-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:pump-cavitation",
+                "kb:material-certificates",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "prod:HC-XIOL4",
+                "kb:express-delivery",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:F-091",
+                "kb:filter-opening",
+                "kb:fail-safe",
+                "kb:isolation",
+                "prod:FH-10-P"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "err:E-3002",
+                "err:W-204",
+                "prod:HC-X4RTD",
+                "kb:thermowell"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:default-ip",
+                "err:E-1022",
+                "kb:vfd-param-backup",
+                "err:E-2050",
+                "err:F-042"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-041",
+                "kb:harmonics",
+                "err:F-042",
+                "err:F-012"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "err:A-02",
+                "kb:io-link-setup",
+                "kb:decontamination"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:A-03",
+                "kb:elastomer-storage",
+                "kb:ppe-dosing",
+                "kb:food-contact",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "kb:pressure-zero-drift",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:filter-change-interval",
+                "kb:cancellation",
+                "kb:diaphragm-replacement",
+                "kb:spare-parts",
+                "kb:plc-battery"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:plc-battery",
+                "kb:password-reset",
+                "err:E-1010",
+                "kb:fail-safe"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.0",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-016-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "prod:DM-008-16P",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "prod:CB-RS485-30M",
+                "err:E-2042",
+                "err:A-04"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_exact": {
+          "label": "Hybrid, plain RRF + exact match",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 29,
+          "recall_at_5": 0.9666666666666667,
+          "mrr_at_5": 0.8677777777777779,
+          "rank_1": 24,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 9,
+              "recall_at_5": 0.9,
+              "mrr_at_5": 0.6533333333333333
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-80P",
+                "prod:HX-80S",
+                "prod:HX-40P",
+                "prod:HX-100S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-022",
+                "err:F-012",
+                "prod:FH-20-S"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-25M",
+                "prod:BV-80M",
+                "prod:BV-40M",
+                "prod:BV-15E"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:PT-250-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1002",
+                "err:F-081",
+                "err:E-2050",
+                "prod:HC-100"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.0",
+                "rel:VF-1.9.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-001-P20",
+                "prod:FE-010-P10",
+                "prod:FE-001-M10",
+                "prod:FE-100-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-XCOM2",
+                "prod:HC-X8DI",
+                "prod:HC-XIOL4"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "rel:HP-1.4.2",
+                "rel:HP-1.4.0",
+                "rel:VF-1.9.1",
+                "rel:FM-4.1.0"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:metering-calibration",
+                "kb:cancellation",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "err:W-204",
+                "prod:BV-15M",
+                "err:E-1001",
+                "prod:TS-P1-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:pump-cavitation",
+                "kb:material-certificates",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "prod:HC-XIOL4",
+                "kb:express-delivery",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:F-091",
+                "kb:filter-opening",
+                "kb:fail-safe",
+                "kb:isolation",
+                "prod:FH-10-P"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "err:E-3002",
+                "err:W-204",
+                "prod:HC-X4RTD",
+                "kb:thermowell"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:default-ip",
+                "err:E-1022",
+                "kb:vfd-param-backup",
+                "err:E-2050",
+                "err:F-042"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-041",
+                "kb:harmonics",
+                "err:F-042",
+                "err:F-012"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "err:A-02",
+                "kb:io-link-setup",
+                "kb:decontamination"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:A-03",
+                "kb:elastomer-storage",
+                "kb:ppe-dosing",
+                "kb:food-contact",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "kb:pressure-zero-drift",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:filter-change-interval",
+                "kb:cancellation",
+                "kb:diaphragm-replacement",
+                "kb:spare-parts",
+                "kb:plc-battery"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:plc-battery",
+                "kb:password-reset",
+                "err:E-1010",
+                "kb:fail-safe"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.0",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-016-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "prod:CB-RS485-30M",
+                "err:E-2042",
+                "err:A-04"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_tuned": {
+          "label": "Hybrid, tuned RRF",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.9,
+            "rrf_k": 10
+          },
+          "n": 30,
+          "hits": 30,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.94,
+          "rank_1": 27,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 10,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9199999999999999
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-022",
+                "err:F-012",
+                "prod:FH-20-S"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:TS-P1-250",
+                "prod:PT-100-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:E-1002",
+                "err:E-1010",
+                "err:E-4001",
+                "err:E-1001",
+                "err:E-1021"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-1022",
+                "rel:HP-1.4.2"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "prod:CB-VF-SH-25M",
+                "prod:CB-VF-SH-50M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "err:F-091"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "kb:thermocouple-cable",
+                "err:W-204",
+                "err:E-3002",
+                "prod:TS-K-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:vfd-param-backup",
+                "kb:default-ip",
+                "err:E-1022",
+                "kb:pressure-zero-drift",
+                "err:E-2050"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "err:A-02",
+                "kb:decontamination",
+                "kb:disposal"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "err:A-03",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:filter-change-interval",
+                "kb:spare-parts",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:E-1010",
+                "kb:plc-battery",
+                "err:E-2061",
+                "kb:password-reset"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:material-certificates"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-16P",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-2042",
+                "err:W-204",
+                "prod:CB-RS485-30M"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_tuned_exact": {
+          "label": "Hybrid, tuned RRF + exact match",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.9,
+            "rrf_k": 10,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 30,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.94,
+          "rank_1": 27,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 10,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9199999999999999
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.8333333333333334
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-022",
+                "err:F-012",
+                "prod:FH-20-S"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:TS-P1-250",
+                "prod:PT-100-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1002",
+                "err:E-4001",
+                "err:E-1001",
+                "err:E-1021"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-1022",
+                "rel:HP-1.4.2"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "prod:CB-VF-SH-25M",
+                "prod:CB-VF-SH-50M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "err:F-091"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "kb:thermocouple-cable",
+                "err:W-204",
+                "err:E-3002",
+                "prod:TS-K-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:vfd-param-backup",
+                "kb:default-ip",
+                "err:E-1022",
+                "kb:pressure-zero-drift",
+                "err:E-2050"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "err:A-02",
+                "kb:decontamination",
+                "kb:disposal"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "err:A-03",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:filter-change-interval",
+                "kb:spare-parts",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:E-1010",
+                "kb:plc-battery",
+                "err:E-2061",
+                "kb:password-reset"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:material-certificates"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "err:E-2042",
+                "err:W-204",
+                "prod:CB-RS485-30M"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_rerank20": {
+          "label": "Hybrid + rerank top 20",
+          "params": {
+            "mode": "hybrid_rerank",
+            "rerank_depth": 20,
+            "vector_weight": 0.9,
+            "rrf_k": 10
+          },
+          "n": 30,
+          "hits": 30,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.9,
+          "rank_1": 25,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": {
+            "depth": 20,
+            "hits": 30,
+            "rate": 1.0
+          },
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 10,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.8166666666666667
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-65P"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 3,
+              "top": [
+                "err:F-012",
+                "err:F-022",
+                "err:F-042",
+                "err:F-032",
+                "err:F-041"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-25M",
+                "prod:BV-80M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:TS-P10-250",
+                "prod:PT-250-L"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1021",
+                "err:E-1002",
+                "err:E-1030",
+                "err:E-1022"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.1",
+                "rel:HC-2.3.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-050-P10",
+                "prod:FE-010-P10",
+                "prod:FE-005-P10",
+                "prod:FE-050-P20"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8TO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:maelle-kerbrat",
+                "contact:nilufar-rashidova",
+                "contact:lucia-villanueva"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "rel:VF-1.9.1",
+                "prod:SK-HX100-V",
+                "prod:SK-HX100-E",
+                "prod:SK-HX65-E"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:repair-service",
+                "kb:cancellation",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "kb:chemical-compatibility",
+                "prod:TS-P1-160",
+                "prod:TS-P1-250",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "prod:BV-15P",
+                "prod:BV-25P",
+                "err:F-031",
+                "contact:nilufar-rashidova"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "kb:rohs-reach",
+                "prod:FE-005-M10"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:returns",
+                "kb:quote-validity",
+                "kb:spare-parts"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "err:F-091",
+                "kb:fail-safe",
+                "kb:dry-running"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:E-3002",
+                "kb:rtd-wiring",
+                "prod:HC-X4RTD",
+                "kb:thermocouple-cable",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:default-ip",
+                "err:E-2050",
+                "kb:vfd-param-backup",
+                "err:E-1022",
+                "kb:pressure-zero-drift"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "kb:pump-vibration",
+                "err:F-012",
+                "kb:pressure-spikes",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "kb:disposal",
+                "err:A-02",
+                "kb:decontamination"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:warranty",
+                "kb:ppe-dosing",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "kb:pressure-zero-drift",
+                "prod:HC-100",
+                "prod:HC-X4RTD"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:warranty",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:password-reset",
+                "kb:plc-battery",
+                "kb:isolation",
+                "kb:fail-safe"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "rel:VF-2.0.3",
+                "err:F-071",
+                "rel:VF-1.9.0",
+                "rel:HC-2.4.1"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-016-V",
+                "prod:PT-040-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "prod:DM-008-16T",
+                "prod:DM-002-16P",
+                "prod:DM-050-16P"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-2042",
+                "err:E-2061",
+                "prod:CB-RS485-30M"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:HC-3.0.0",
+                "rel:FlowStudio-5.2",
+                "rel:FlowStudio-5.1"
+              ]
+            }
+          ]
+        },
+        "hybrid_rerank20_exact": {
+          "label": "Hybrid + rerank top 20 + exact match",
+          "params": {
+            "mode": "hybrid_rerank",
+            "rerank_depth": 20,
+            "vector_weight": 0.9,
+            "rrf_k": 10,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 30,
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.9222222222222223,
+          "rank_1": 26,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": {
+            "depth": 20,
+            "hits": 30,
+            "rate": 1.0
+          },
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 10,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.8166666666666667
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-65P"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-012",
+                "err:F-022",
+                "err:F-032",
+                "err:F-041"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-25M",
+                "prod:BV-80M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:TS-P10-250",
+                "prod:PT-250-L"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1021",
+                "err:E-1002",
+                "err:E-1030",
+                "err:E-1022"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.1",
+                "rel:HC-2.3.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-050-P10",
+                "prod:FE-010-P10",
+                "prod:FE-005-P10",
+                "prod:FE-050-P20"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8TO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:maelle-kerbrat",
+                "contact:nilufar-rashidova",
+                "contact:lucia-villanueva"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "rel:VF-1.9.1",
+                "prod:SK-HX100-V",
+                "prod:SK-HX100-E",
+                "prod:SK-HX65-E"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:repair-service",
+                "kb:cancellation",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "kb:chemical-compatibility",
+                "prod:TS-P1-160",
+                "prod:TS-P1-250",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "prod:BV-15P",
+                "prod:BV-25P",
+                "err:F-031",
+                "contact:nilufar-rashidova"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "kb:rohs-reach",
+                "prod:FE-005-M10"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:returns",
+                "kb:quote-validity",
+                "kb:spare-parts"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "err:F-091",
+                "kb:fail-safe",
+                "kb:dry-running"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:E-3002",
+                "kb:rtd-wiring",
+                "prod:HC-X4RTD",
+                "kb:thermocouple-cable",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:default-ip",
+                "err:E-2050",
+                "kb:vfd-param-backup",
+                "err:E-1022",
+                "kb:pressure-zero-drift"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "kb:pump-vibration",
+                "err:F-012",
+                "kb:pressure-spikes",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:thermowell",
+                "err:E-3002",
+                "kb:disposal",
+                "err:A-02",
+                "kb:decontamination"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:warranty",
+                "kb:ppe-dosing",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "kb:pressure-zero-drift",
+                "prod:HC-100",
+                "prod:HC-X4RTD"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:warranty",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:password-reset",
+                "kb:plc-battery",
+                "kb:isolation",
+                "kb:fail-safe"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "rel:VF-2.0.3",
+                "err:F-071",
+                "rel:VF-1.9.0",
+                "rel:HC-2.4.1"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-016-V",
+                "prod:PT-040-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "prod:DM-008-16T",
+                "prod:DM-002-16P",
+                "prod:DM-050-16P"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "err:E-2042",
+                "err:E-2061",
+                "prod:CB-RS485-30M"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:HC-3.0.0",
+                "rel:FlowStudio-5.2",
+                "rel:FlowStudio-5.1"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "passages": 830,
+      "setups": {
+        "vector": {
+          "label": "Vector only (baseline)",
+          "params": {
+            "mode": "vector"
+          },
+          "n": 30,
+          "hits": 29,
+          "recall_at_5": 0.9666666666666667,
+          "mrr_at_5": 0.8666666666666667,
+          "rank_1": 24,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": null,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.84375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 9,
+              "recall_at_5": 0.9,
+              "mrr_at_5": 0.775
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:F-048",
+                "err:F-042",
+                "err:F-024",
+                "err:F-044",
+                "err:F-014"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:PT-100-V",
+                "prod:TS-P1-250"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 4,
+              "top": [
+                "err:E-1011",
+                "err:E-1002",
+                "err:E-1018",
+                "err:E-1010",
+                "err:E-1017"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-4021",
+                "err:E-1022"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "err:F-131",
+                "prod:CB-VF-SH-25M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:thermocouple-cable",
+                "kb:rtd-wiring",
+                "err:W-204",
+                "err:W-207",
+                "err:E-3002"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 4,
+              "top": [
+                "err:F-088",
+                "err:F-169",
+                "err:F-055",
+                "kb:vfd-param-backup",
+                "err:F-156"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "err:F-173",
+                "err:W-228",
+                "err:F-063",
+                "err:E-2037",
+                "err:A-32"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "kb:pulsation-dampener",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:F-096",
+                "err:A-63",
+                "err:E-2037",
+                "err:E-1010"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:returns"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-16P",
+                "prod:DM-002-16T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-2006",
+                "err:E-2021",
+                "err:E-1011"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "err:W-258"
+              ]
+            }
+          ]
+        },
+        "hybrid": {
+          "label": "Hybrid, plain RRF",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.5,
+            "rrf_k": 60
+          },
+          "n": 30,
+          "hits": 28,
+          "recall_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.8344444444444445,
+          "rank_1": 23,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 8,
+              "recall_at_5": 0.8,
+              "mrr_at_5": 0.6033333333333333
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-80P",
+                "prod:HX-80S",
+                "prod:HX-40P",
+                "prod:HX-100S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-048",
+                "err:F-024",
+                "err:F-044",
+                "err:F-014"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-25M",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-40M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:PT-250-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:E-1002",
+                "err:E-1010",
+                "err:E-1026",
+                "err:E-1019",
+                "err:E-1007"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.0",
+                "rel:VF-1.9.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-001-P20",
+                "prod:FE-010-P10",
+                "prod:FE-001-M10",
+                "prod:FE-100-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X8DO",
+                "prod:HC-XCOM2",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-4021",
+                "err:E-3025",
+                "err:E-3003",
+                "err:E-3032"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:metering-calibration",
+                "kb:cancellation",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "kb:quote-validity",
+                "prod:TS-P1-160",
+                "err:E-1001"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:pump-cavitation",
+                "kb:material-certificates",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "prod:HC-XIOL4",
+                "kb:express-delivery",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:fail-safe",
+                "err:F-091",
+                "kb:filter-opening",
+                "prod:FH-10-P",
+                "prod:FH-10-S"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "err:W-204",
+                "err:E-3002",
+                "prod:HC-X4RTD",
+                "kb:thermowell"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:default-ip",
+                "err:F-088",
+                "err:F-085",
+                "err:F-049",
+                "err:F-156"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-041",
+                "err:F-012",
+                "prod:HP-043",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "err:W-260",
+                "err:W-228",
+                "err:F-173",
+                "kb:thermowell",
+                "err:A-32"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:A-03",
+                "kb:ppe-dosing",
+                "kb:elastomer-storage",
+                "kb:food-contact",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "kb:pressure-zero-drift",
+                "err:E-1021",
+                "err:E-2042"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:filter-change-interval",
+                "kb:cancellation",
+                "kb:diaphragm-replacement",
+                "kb:spare-parts",
+                "kb:plc-battery"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:plc-battery",
+                "err:E-1010",
+                "kb:password-reset",
+                "err:F-181"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.0",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "err:E-4031"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-016-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16P",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "err:E-2006",
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "err:E-2021",
+                "err:E-2003"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_exact": {
+          "label": "Hybrid, plain RRF + exact match",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.5,
+            "rrf_k": 60,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 28,
+          "recall_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.8511111111111112,
+          "rank_1": 24,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 8,
+              "recall_at_5": 0.8,
+              "mrr_at_5": 0.6033333333333333
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-80P",
+                "prod:HX-80S",
+                "prod:HX-40P",
+                "prod:HX-100S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-048",
+                "err:F-024",
+                "err:F-044",
+                "err:F-014"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-25M",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-40M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:PT-250-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1002",
+                "err:E-1026",
+                "err:E-1019",
+                "err:E-1007"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.0",
+                "rel:VF-1.9.1"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-001-P20",
+                "prod:FE-010-P10",
+                "prod:FE-001-M10",
+                "prod:FE-100-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X8DO",
+                "prod:HC-XCOM2",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-4021",
+                "err:E-3025",
+                "err:E-3003",
+                "err:E-3032"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:metering-calibration",
+                "kb:cancellation",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "kb:quote-validity",
+                "prod:TS-P1-160",
+                "err:E-1001"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:pump-cavitation",
+                "kb:material-certificates",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "prod:HC-XIOL4",
+                "kb:express-delivery",
+                "rel:HC-3.0.0"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 3,
+              "top": [
+                "kb:fail-safe",
+                "err:F-091",
+                "kb:filter-opening",
+                "prod:FH-10-P",
+                "prod:FH-10-S"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "err:W-204",
+                "err:E-3002",
+                "prod:HC-X4RTD",
+                "kb:thermowell"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:default-ip",
+                "err:F-088",
+                "err:F-085",
+                "err:F-049",
+                "err:F-156"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-041",
+                "err:F-012",
+                "prod:HP-043",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "err:W-260",
+                "err:W-228",
+                "err:F-173",
+                "kb:thermowell",
+                "err:A-32"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:A-03",
+                "kb:ppe-dosing",
+                "kb:elastomer-storage",
+                "kb:food-contact",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "kb:pressure-zero-drift",
+                "err:E-1021",
+                "err:E-2042"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "kb:filter-change-interval",
+                "kb:cancellation",
+                "kb:diaphragm-replacement",
+                "kb:spare-parts",
+                "kb:plc-battery"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:plc-battery",
+                "err:E-1010",
+                "kb:password-reset",
+                "err:F-181"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.0",
+                "kb:firmware-update"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "err:E-4031"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-016-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-001-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "err:E-2006",
+                "kb:rs485-wiring",
+                "err:E-2021",
+                "err:E-2003"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "rel:HC-3.0.0"
+              ]
+            }
+          ]
+        },
+        "hybrid_tuned": {
+          "label": "Hybrid, tuned RRF",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.9,
+            "rrf_k": 10
+          },
+          "n": 30,
+          "hits": 29,
+          "recall_at_5": 0.9666666666666667,
+          "mrr_at_5": 0.9011111111111112,
+          "rank_1": 26,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 9,
+              "recall_at_5": 0.9,
+              "mrr_at_5": 0.82
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-048",
+                "err:F-024",
+                "err:F-044",
+                "err:F-014"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:TS-P1-250",
+                "prod:PT-100-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 3,
+              "top": [
+                "err:E-1002",
+                "err:E-1011",
+                "err:E-1010",
+                "err:E-1018",
+                "err:E-1017"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-4021",
+                "err:E-1022"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "err:F-131",
+                "prod:CB-VF-SH-25M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "err:F-091"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "kb:thermocouple-cable",
+                "err:W-204",
+                "err:E-3002",
+                "err:W-207"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:F-088",
+                "err:F-169",
+                "err:F-055",
+                "kb:default-ip",
+                "kb:vfd-param-backup"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "err:F-173",
+                "err:W-228",
+                "err:F-063",
+                "err:E-2037",
+                "err:A-32"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "err:A-03",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:filter-change-interval",
+                "kb:spare-parts",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:F-096",
+                "err:A-63",
+                "kb:plc-battery",
+                "err:E-2037"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:material-certificates"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-16P",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-2006",
+                "err:E-2021",
+                "err:E-1011"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "err:W-258"
+              ]
+            }
+          ]
+        },
+        "hybrid_tuned_exact": {
+          "label": "Hybrid, tuned RRF + exact match",
+          "params": {
+            "mode": "hybrid",
+            "vector_weight": 0.9,
+            "rrf_k": 10,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 29,
+          "recall_at_5": 0.9666666666666667,
+          "mrr_at_5": 0.9066666666666666,
+          "rank_1": 26,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": null,
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 9,
+              "recall_at_5": 0.9,
+              "mrr_at_5": 0.82
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.8333333333333334
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-80S"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-048",
+                "err:F-024",
+                "err:F-044",
+                "err:F-014"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-80M",
+                "prod:BV-25M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:PT-250-L",
+                "prod:TS-P1-250",
+                "prod:PT-100-V"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1002",
+                "err:E-1011",
+                "err:E-1018",
+                "err:E-1017"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-1.9.1",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-010-P10",
+                "prod:FE-100-P10",
+                "prod:FE-001-P20",
+                "prod:FE-050-P10"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-XIOL4",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:harriet-oyelaran",
+                "contact:maelle-kerbrat",
+                "contact:priyanka-raghunathan"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "err:E-1002",
+                "prod:SK-HX80-E",
+                "err:E-4021",
+                "err:E-1022"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:cancellation",
+                "kb:quote-validity",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "prod:BV-15M",
+                "prod:TS-P1-160",
+                "prod:TS-P10-160",
+                "prod:BV-15P"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "contact:nilufar-rashidova",
+                "contact:rafael-quintanilha",
+                "contact:joaquin-etxeberria",
+                "contact:yusuf-demirkan"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "err:F-131",
+                "prod:CB-VF-SH-25M"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:express-delivery",
+                "kb:commissioning",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "kb:thermowell",
+                "kb:gas-locking",
+                "err:F-091"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:rtd-wiring",
+                "kb:thermocouple-cable",
+                "err:W-204",
+                "err:E-3002",
+                "err:W-207"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": 5,
+              "top": [
+                "err:F-088",
+                "err:F-169",
+                "err:F-055",
+                "kb:default-ip",
+                "kb:vfd-param-backup"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "err:F-012",
+                "kb:pulsation-dampener",
+                "kb:pump-vibration",
+                "err:F-011"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "err:F-173",
+                "err:W-228",
+                "err:F-063",
+                "err:E-2037",
+                "err:A-32"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:filter-change-interval",
+                "err:A-03",
+                "kb:pulsation-dampener"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "err:E-1021",
+                "err:E-2042",
+                "err:E-5001"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:returns",
+                "kb:filter-change-interval",
+                "kb:spare-parts",
+                "kb:quote-validity"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "err:F-096",
+                "err:A-63",
+                "kb:plc-battery",
+                "err:E-2037"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "err:F-071",
+                "rel:VF-2.0.3",
+                "rel:VF-1.8.2",
+                "rel:VF-2.0.0"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:decontamination",
+                "kb:material-certificates"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:PT-016-V",
+                "prod:PT-006-V",
+                "prod:PT-016-A",
+                "prod:PT-016-L",
+                "prod:PT-006-A"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "err:A-04",
+                "prod:DM-008-16T",
+                "prod:DM-008-10T"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "err:E-2006",
+                "err:E-2021",
+                "err:E-1011"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:FlowStudio-5.1",
+                "rel:FlowStudio-5.2",
+                "err:W-258"
+              ]
+            }
+          ]
+        },
+        "hybrid_rerank20": {
+          "label": "Hybrid + rerank top 20",
+          "params": {
+            "mode": "hybrid_rerank",
+            "rerank_depth": 20,
+            "vector_weight": 0.9,
+            "rrf_k": 10
+          },
+          "n": 30,
+          "hits": 28,
+          "recall_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.8833333333333333,
+          "rank_1": 25,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": {
+            "depth": 20,
+            "hits": 29,
+            "rate": 0.9666666666666667
+          },
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9375
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 8,
+              "recall_at_5": 0.8,
+              "mrr_at_5": 0.75
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-65P"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-058",
+                "err:F-024",
+                "err:F-048"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-25M",
+                "prod:BV-80M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:TS-P10-250",
+                "prod:PT-250-L"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 2,
+              "top": [
+                "err:E-1038",
+                "err:E-1010",
+                "err:E-1011",
+                "err:E-1019",
+                "err:E-1016"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.1",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-050-P10",
+                "prod:FE-010-P10",
+                "prod:FE-005-P10",
+                "prod:FE-050-P20"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8TO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:maelle-kerbrat",
+                "contact:nilufar-rashidova",
+                "contact:lucia-villanueva"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "prod:SK-HX100-E",
+                "prod:SK-HX65-E",
+                "rel:HP-1.4.2",
+                "prod:SK-HX80-V"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:repair-service",
+                "kb:cancellation",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "kb:chemical-compatibility",
+                "prod:TS-P1-160",
+                "prod:TS-P1-250",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "prod:BV-15P",
+                "prod:BV-25P",
+                "err:F-031",
+                "contact:nilufar-rashidova"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "prod:VF-30K-U",
+                "prod:VF-0K75-4"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:returns",
+                "kb:quote-validity",
+                "kb:spare-parts"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "err:F-091",
+                "kb:fail-safe",
+                "kb:dry-running"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:E-3002",
+                "kb:rtd-wiring",
+                "prod:HC-X4RTD",
+                "kb:thermocouple-cable",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:default-ip",
+                "err:E-4021",
+                "err:E-3032",
+                "err:F-156",
+                "err:F-055"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "kb:pump-vibration",
+                "err:F-012",
+                "kb:pressure-spikes",
+                "kb:pump-cavitation"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:thermowell",
+                "err:A-32",
+                "err:A-91",
+                "err:A-39",
+                "err:W-260"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:warranty",
+                "kb:ppe-dosing",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "prod:HC-100",
+                "err:E-1003",
+                "err:E-3037"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:warranty",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:password-reset",
+                "kb:plc-battery",
+                "err:E-1010",
+                "err:E-1023"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "rel:VF-2.0.3",
+                "err:F-071",
+                "rel:VF-1.9.0",
+                "rel:HC-2.4.1"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-016-V",
+                "prod:PT-040-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "prod:DM-008-16T",
+                "prod:DM-002-16P",
+                "prod:DM-050-16P"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "kb:rs485-wiring",
+                "err:E-2041",
+                "err:E-1037",
+                "err:E-2000",
+                "err:E-1016"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:HC-3.0.0",
+                "rel:FlowStudio-5.2",
+                "rel:FlowStudio-5.1"
+              ]
+            }
+          ]
+        },
+        "hybrid_rerank20_exact": {
+          "label": "Hybrid + rerank top 20 + exact match",
+          "params": {
+            "mode": "hybrid_rerank",
+            "rerank_depth": 20,
+            "vector_weight": 0.9,
+            "rrf_k": 10,
+            "exact_match": true
+          },
+          "n": 30,
+          "hits": 28,
+          "recall_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.9,
+          "rank_1": 26,
+          "zero_result_queries": 0,
+          "keyword_leg_empty": 0,
+          "candidate_recall": {
+            "depth": 20,
+            "hits": 29,
+            "rate": 0.9666666666666667
+          },
+          "by_category": {
+            "code": {
+              "n": 8,
+              "hits": 8,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "rare": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 1.0
+            },
+            "paraphrase": {
+              "n": 10,
+              "hits": 8,
+              "recall_at_5": 0.8,
+              "mrr_at_5": 0.75
+            },
+            "mixed": {
+              "n": 6,
+              "hits": 6,
+              "recall_at_5": 1.0,
+              "mrr_at_5": 0.9166666666666666
+            }
+          },
+          "per_question": [
+            {
+              "id": "d01",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HX-100P",
+                "prod:HX-100S",
+                "prod:HX-100C",
+                "prod:HX-80P",
+                "prod:HX-65P"
+              ]
+            },
+            {
+              "id": "d02",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:F-042",
+                "err:F-032",
+                "err:F-058",
+                "err:F-024",
+                "err:F-048"
+              ]
+            },
+            {
+              "id": "d03",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:BV-15M",
+                "prod:BV-15P",
+                "prod:BV-15E",
+                "prod:BV-25M",
+                "prod:BV-80M"
+              ]
+            },
+            {
+              "id": "d04",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:PT-250-V",
+                "prod:PT-250-A",
+                "prod:TS-P1-250",
+                "prod:TS-P10-250",
+                "prod:PT-250-L"
+              ]
+            },
+            {
+              "id": "d05",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "err:E-1010",
+                "err:E-1038",
+                "err:E-1011",
+                "err:E-1019",
+                "err:E-1016"
+              ]
+            },
+            {
+              "id": "d06",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "rel:VF-2.0.3",
+                "rel:VF-2.0.0",
+                "rel:VF-1.8.2",
+                "rel:VF-1.9.1",
+                "rel:VF-1.9.0"
+              ]
+            },
+            {
+              "id": "d07",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:FE-001-P10",
+                "prod:FE-050-P10",
+                "prod:FE-010-P10",
+                "prod:FE-005-P10",
+                "prod:FE-050-P20"
+              ]
+            },
+            {
+              "id": "d08",
+              "category": "code",
+              "rank": 1,
+              "top": [
+                "prod:HC-X4RTD",
+                "prod:HC-X4AI",
+                "prod:HC-X4AO",
+                "prod:HC-X8TO",
+                "prod:HC-X8DI"
+              ]
+            },
+            {
+              "id": "d09",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:ingrid-solheim",
+                "contact:annika-bruckner",
+                "contact:maelle-kerbrat",
+                "contact:nilufar-rashidova",
+                "contact:lucia-villanueva"
+              ]
+            },
+            {
+              "id": "d10",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:atex",
+                "prod:SK-HX100-E",
+                "prod:SK-HX65-E",
+                "rel:HP-1.4.2",
+                "prod:SK-HX80-V"
+              ]
+            },
+            {
+              "id": "d11",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:returns",
+                "kb:minimum-order",
+                "kb:repair-service",
+                "kb:cancellation",
+                "kb:payment-terms"
+              ]
+            },
+            {
+              "id": "d12",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:rohs-reach",
+                "kb:chemical-compatibility",
+                "prod:TS-P1-160",
+                "prod:TS-P1-250",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d13",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "contact:lucia-villanueva",
+                "prod:BV-15P",
+                "prod:BV-25P",
+                "err:F-031",
+                "contact:nilufar-rashidova"
+              ]
+            },
+            {
+              "id": "d14",
+              "category": "rare",
+              "rank": 1,
+              "top": [
+                "kb:pump-sizing",
+                "kb:micron-rating",
+                "kb:material-certificates",
+                "prod:VF-30K-U",
+                "prod:VF-0K75-4"
+              ]
+            },
+            {
+              "id": "d15",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:payment-terms",
+                "kb:cancellation",
+                "kb:returns",
+                "kb:quote-validity",
+                "kb:spare-parts"
+              ]
+            },
+            {
+              "id": "d16",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:filter-opening",
+                "kb:ppe-dosing",
+                "err:F-091",
+                "kb:fail-safe",
+                "kb:dry-running"
+              ]
+            },
+            {
+              "id": "d17",
+              "category": "paraphrase",
+              "rank": 2,
+              "top": [
+                "err:E-3002",
+                "kb:rtd-wiring",
+                "prod:HC-X4RTD",
+                "kb:thermocouple-cable",
+                "prod:TS-P10-160"
+              ]
+            },
+            {
+              "id": "d18",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:default-ip",
+                "err:E-4021",
+                "err:E-3032",
+                "err:F-156",
+                "err:F-055"
+              ]
+            },
+            {
+              "id": "d19",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:skip-frequencies",
+                "kb:pump-vibration",
+                "err:F-012",
+                "kb:pressure-spikes",
+                "kb:pump-cavitation"
+              ]
+            },
+            {
+              "id": "d20",
+              "category": "paraphrase",
+              "rank": null,
+              "top": [
+                "kb:thermowell",
+                "err:A-32",
+                "err:A-91",
+                "err:A-39",
+                "err:W-260"
+              ]
+            },
+            {
+              "id": "d21",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:diaphragm-replacement",
+                "kb:elastomer-storage",
+                "kb:warranty",
+                "kb:ppe-dosing",
+                "err:A-03"
+              ]
+            },
+            {
+              "id": "d22",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:training",
+                "prod:HC-300",
+                "prod:HC-100",
+                "err:E-1003",
+                "err:E-3037"
+              ]
+            },
+            {
+              "id": "d23",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "kb:cancellation",
+                "kb:spare-parts",
+                "kb:filter-change-interval",
+                "kb:warranty",
+                "kb:diaphragm-replacement"
+              ]
+            },
+            {
+              "id": "d24",
+              "category": "paraphrase",
+              "rank": 1,
+              "top": [
+                "err:E-4002",
+                "kb:password-reset",
+                "kb:plc-battery",
+                "err:E-1010",
+                "err:E-1023"
+              ]
+            },
+            {
+              "id": "d25",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:VF-1.9.1",
+                "rel:VF-2.0.3",
+                "err:F-071",
+                "rel:VF-1.9.0",
+                "rel:HC-2.4.1"
+              ]
+            },
+            {
+              "id": "d26",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "contact:nilufar-rashidova",
+                "kb:express-delivery",
+                "kb:delivery-times",
+                "kb:material-certificates",
+                "kb:support-hours"
+              ]
+            },
+            {
+              "id": "d27",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "prod:PT-006-V",
+                "prod:PT-006-A",
+                "prod:PT-006-L",
+                "prod:PT-016-V",
+                "prod:PT-040-V"
+              ]
+            },
+            {
+              "id": "d28",
+              "category": "mixed",
+              "rank": 2,
+              "top": [
+                "prod:DM-008-16P",
+                "kb:siphoning",
+                "prod:DM-008-16T",
+                "prod:DM-002-16P",
+                "prod:DM-050-16P"
+              ]
+            },
+            {
+              "id": "d29",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "err:E-2041",
+                "kb:rs485-wiring",
+                "err:E-1037",
+                "err:E-2000",
+                "err:E-1016"
+              ]
+            },
+            {
+              "id": "d30",
+              "category": "mixed",
+              "rank": 1,
+              "top": [
+                "rel:FlowStudio-5.2.1",
+                "rel:FlowStudio-5.0",
+                "rel:HC-3.0.0",
+                "rel:FlowStudio-5.2",
+                "rel:FlowStudio-5.1"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
