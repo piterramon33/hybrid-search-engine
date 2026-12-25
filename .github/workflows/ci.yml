@@ -34,4 +34,5 @@ jobs:
           python scripts/build_corpus.py
           python scripts/build_distractors.py
           python scripts/build_fault_distractors.py
-          git diff --exit-code data/
+          python scripts/build_explorer.py
+          git diff --exit-code data/ docs/data.json

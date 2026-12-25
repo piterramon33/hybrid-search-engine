@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/piterramon33/hybrid-search-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/piterramon33/hybrid-search-engine/actions/workflows/ci.yml)
 
+**[Explore the results question by question](https://piterramon33.github.io/hybrid-search-engine/)**:
+see what vector search, hybrid search and exact-match routing each returned for every
+test question, side by side.
+
 A retrieval engine that runs keyword search (BM25) and vector search over the same
 passages, merges the two rankings with reciprocal rank fusion, and reranks the top
 candidates with a cross-encoder. It ships with a 50-question evaluation that compares
@@ -377,6 +381,7 @@ python scripts/fault_leg_ranks.py    # where each step ranked the right passage
 python -m hybridsearch.exact_eval    # exact-match routing on the test questions
 python -m hybridsearch.exact_eval --questions dev   # the same on the dev questions
 python -m hybridsearch.charts        # charts and results/summary.md
+python scripts/build_explorer.py     # docs/data.json for the results explorer
 uvicorn hybridsearch.api:app         # API docs at http://127.0.0.1:8000/docs
 ```
 
@@ -463,6 +468,7 @@ src/hybridsearch/            text, bm25, vector, fusion, rerank, engine, api,
                              metrics, tune, evaluate, scale, exact_eval, charts,
                              cohere_eval
 tests/                       61 tests with stand-in models (offline, a few seconds)
+docs/                        the results explorer (GitHub Pages) and its data
 results/                     eval_test.json, eval_test_run1.json, tuning_dev.json,
                              scale_test.json, scale_faults.json, fault_leg_ranks.json,
                              exact_match.json, exact_match_dev.json,
