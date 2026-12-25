@@ -10,9 +10,19 @@ every stage against vector search alone, on accuracy and on latency.
 ## The result
 
 I expected hybrid search to find the right passage more often than vector search alone.
-**On this corpus it did not.** Vector search and hybrid search both put the right passage
-in the top 5 for 44 of 50 questions. What changed is *which* questions each one answers
-and how high the right passage ranks.
+**With fusion alone, it did not.** Vector search and hybrid search both put the right
+passage in the top 5 for 44 of 50 questions; what changed is *which* questions each one
+answers and how high the right passage ranks. Adding look-alike fault codes then exposed
+a weakness: reciprocal rank fusion buries an exact code match that BM25 ranks first.
+
+**One change on top of fusion does beat vector search.** Sending passages that contain a
+rare identifier from the query straight to the top
+([exact-match routing](#exact-match-routing-a-fix-for-the-buried-identifier)) takes
+tuned RRF to 46/50 at every corpus size tested, against 43 to 44 for vector search. That
+rule was designed after seeing the failure it fixes, so treat the two-question margin as
+a promising result rather than a measured effect; its section explains how it was checked.
+
+The numbers below are the main evaluation, before either of those follow-up tests.
 
 | Setup | Recall@5 | MRR@5 | Right passage at rank 1 | Median latency | p95 latency |
 |---|---|---|---|---|---|
@@ -266,6 +276,8 @@ the fault-code test:
 | Hybrid + rerank top 20 | 43/50 (0.804) | 40/50 (0.780) | 41/50 (0.775) |
 | ... + exact match | 43/50 (0.820) | 42/50 (0.820) | 43/50 (0.825) |
 
+![Recall with and without exact-match routing](results/exact_match_recall.png)
+
 The rows without exact matching reproduce the fault-code test rank for rank.
 
 - **What it fixes:** questions that ask about one identifier. *What does fault F-021
@@ -454,7 +466,7 @@ tests/                       61 tests with stand-in models (offline, a few secon
 results/                     eval_test.json, eval_test_run1.json, tuning_dev.json,
                              scale_test.json, scale_faults.json, fault_leg_ranks.json,
                              exact_match.json, exact_match_dev.json,
-                             the summaries and the five charts
+                             the summaries and the six charts
 ```
 
 ## License

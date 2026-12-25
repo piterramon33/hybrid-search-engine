@@ -407,8 +407,79 @@ def scale_markdown(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+EXACT_PANELS = [  # setup key, panel title
+    ("hybrid", "Hybrid, plain RRF"),
+    ("hybrid_tuned", "Hybrid, tuned RRF"),
+    ("hybrid_rerank20", "Hybrid + rerank top 20"),
+]
+WITHOUT_EXACT = "#eb6834"  # categorical slot 2
+WITH_EXACT = BLUE          # categorical slot 1
+
+
+def exact_chart(report: dict, out: Path) -> None:
+    """Recall@5 with and without exact-match routing, one panel per fusion setup.
+
+    Vector search alone is drawn in gray in every panel as the baseline to beat.
+    """
+    levels = report["levels"]
+    n = report["meta"]["questions"]
+    positions = list(range(len(levels)))
+    names = [f"{level['passages']:,}" for level in levels]
+    fig, axes = plt.subplots(1, len(EXACT_PANELS), figsize=(13.5, 4.8), sharey=True)
+    for ax, (key, title) in zip(axes, EXACT_PANELS):
+        series = [
+            ("vector", "Vector only", MUTED),
+            (key, "Without exact match", WITHOUT_EXACT),
+            (key + "_exact", "With exact match", WITH_EXACT),
+        ]
+        ends = []
+        for setup_key, label, color in series:
+            hits = [level["setups"][setup_key]["hits"] for level in levels]
+            ax.plot(positions, [h / n for h in hits], color=color, linewidth=2, marker="o",
+                    markersize=8, markeredgecolor=SURFACE, markeredgewidth=2,
+                    zorder=4 if setup_key.endswith("_exact") else 3)
+            ends.append([hits[-1] / n, f"{label}  {hits[-1]}/{n}",
+                         INK_SECONDARY if setup_key == "vector" else INK])
+        ends.sort(key=lambda end: end[0])
+        gap = 0.028
+        heights = [end[0] for end in ends]
+        for i in range(1, len(heights)):
+            heights[i] = max(heights[i], heights[i - 1] + gap)
+        for (value, text, color), height in zip(ends, heights):
+            ax.annotate(text, (positions[-1], value), xytext=(positions[-1] + 0.14, height),
+                        fontsize=9, color=color, va="center",
+                        arrowprops={"arrowstyle": "-", "color": AXIS, "linewidth": 0.8, "shrinkB": 5})
+        ax.set_xlim(-0.2, positions[-1] + 1.45)
+        ax.set_xticks(positions)
+        ax.set_xticklabels(names)
+        ax.set_xlabel("Passages in the corpus")
+        ax.set_ylim(0.74, 0.98)
+        ax.set_yticks([0.76, 0.80, 0.84, 0.88, 0.92, 0.96])
+        ax.set_yticklabels([f"{round(v * n)}/{n}" for v in [0.76, 0.80, 0.84, 0.88, 0.92, 0.96]])
+        ax.set_title(title, loc="left", fontsize=10.5, pad=8)
+        _clean(ax)
+    axes[0].set_ylabel("Recall@5 (right passage in the top 5)")
+    handles = [
+        plt.Line2D([], [], color=color, linewidth=2, marker="o", markersize=7, label=label)
+        for label, color in (("Vector only", MUTED), ("Without exact match", WITHOUT_EXACT),
+                             ("With exact match", WITH_EXACT))
+    ]
+    fig.legend(handles=handles, loc="upper right", ncol=3, frameon=False, fontsize=9,
+               bbox_to_anchor=(0.995, 0.985))
+    fig.suptitle("Exact-match routing: same 50 questions, three corpus sizes",
+                 x=0.008, ha="left", fontsize=13, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+
+
 def main() -> None:
     results = Path(config.RESULTS_DIR)
+    exact_path = results / "exact_match.json"
+    if exact_path.exists():
+        exact = json.loads(exact_path.read_text(encoding="utf-8"))
+        if len(exact["levels"]) == 3 and all(len(lv["setups"]) == 7 for lv in exact["levels"]):
+            exact_chart(exact, results / "exact_match_recall.png")
     scale_path = results / "scale_test.json"
     if scale_path.exists():
         scale = json.loads(scale_path.read_text(encoding="utf-8"))
